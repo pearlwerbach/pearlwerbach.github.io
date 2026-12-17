@@ -392,12 +392,12 @@ a:hover { color: var(--accent); }
 .g-list { border-top: 3px solid var(--accent); }
 
 .sub {
-  margin: 0 0 14px;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: var(--fs-detail);
-  line-height: var(--lh-detail);
-  color: var(--ink-soft);
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 29px;
+  line-height: 1.2;
+  color: var(--ink);
 }
 .pubs.ms { margin-bottom: 48px; }
 
@@ -893,6 +893,7 @@ details[open] > summary .mk .minus { opacity: 1; }
 /* ---------- Phones ---------- */
 
 @media (max-width: 760px) {
+  .sub { font-size: 25px; }
   .scraps { grid-template-columns: 1fr; }
   .bar {
     padding: 8px 20px;
