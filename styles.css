@@ -1054,3 +1054,8 @@ html { scroll-behavior: smooth; }
 .ident .edu-more { margin-top: 18px; }
 .ident .edu-more > summary { font-size: var(--fs-detail); color: var(--accent); font-weight: 400; }
 .ident .edu-more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bio + .bio { margin-top: 1em; }
+@media (max-width: 760px) {
+  .headshot { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 20%; height: auto; }
+}
+.id-deg .nw { white-space: nowrap; }
