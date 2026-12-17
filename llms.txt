@@ -1,0 +1,27 @@
+# Pearl Werbach
+
+> I'm a neuroscience student at Berkeley with a computational background researching mechanisms underlying circadian disruption in individuals with bipolar disorder, and coordinating a trial for a novel cognitive remediation intervention targeting emotion dysregulation. In English, I want to build mechanistically informed interventions for mood disorders.
+
+## Education
+- UC Berkeley, B.A. Neuroscience, minor in Data Science (2024 – 2028)
+
+## Research
+- Rhythms and Rewards: fMRI Research Assistant, CALM Program and Kriegsfeld Lab, UC Berkeley (May 2026 – now)
+- N-ACT randomized controlled trial: Research Coordinator, CALM Program, UC Berkeley (Jan 2025 – now)
+
+## Clinical work
+- Econa Mental Health: Emotion Regulation Lab Lead, Mill Valley (May – Aug 2026)
+- SENS Psychology: Intake Coordinator, Washington, D.C. (remote) (Dec 2024 – Mar 2025)
+
+## Pages
+- [Work](https://pearlwerbach.com/): research, publications and posters, clinical work, teaching and service, skills
+- [Now](https://pearlwerbach.com/now.html): what I'm working on now
+- [Outside the lab](https://pearlwerbach.com/outside.html)
+- [Contact](https://pearlwerbach.com/contact.html): if you're working on something in the precision mental health/clinical or computational affective neuroscience realm, I'd love to hear about it
+- [CV (PDF)](https://pearlwerbach.com/Pearl-Werbach-CV.pdf)
+
+## Elsewhere
+- LinkedIn: https://www.linkedin.com/in/pearl-werbach
+- GitHub: https://github.com/pearlwerbach
+- OSF: https://osf.io/9vnm3/
+- ORCID: https://orcid.org/0009-0006-5027-6381
