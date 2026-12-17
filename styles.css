@@ -1135,3 +1135,8 @@ html { scroll-behavior: smooth; }
 /* Footer: neuron alone on the left, a little bigger (Pearl, 2026-12-17) */
 .site-foot .hi .foot-neuron { height: 84px; }
 @media (max-width: 760px) { .site-foot .hi .foot-neuron { height: 58px; } }
+/* Bullets on fold-out lists so wrapped lines read as one item (Pearl, 2026-12-17) */
+.id-list li { position: relative; padding-left: 16px; }
+.id-list li::before { content: ""; position: absolute; left: 2px; top: calc(0.72em + 1px); width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.id-card .id-list li { padding-left: 16px; }
+@media (max-width: 760px) { .id-card .id-list li::before { top: calc(0.62em + 1px); } }
