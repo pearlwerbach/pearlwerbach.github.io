@@ -735,6 +735,20 @@ details[open] > summary .mk .minus { opacity: 1; }
   -webkit-box-decoration-break: clone;
 }
 .card p { line-height: var(--ruled-line); }
+.card sup.cite { font-size: .62em; line-height: 0; margin-left: 1px; }
+.card sup.cite a { color: var(--accent); text-decoration: none; }
+.refs {
+  margin: 17px 0 0;
+  padding: 17px 0 0 20px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  line-height: 17px;
+  color: var(--ink-soft);
+}
+.refs li { margin-bottom: 7px; padding-left: 2px; }
+.refs li::marker { color: var(--ink-mute); }
+.refs a { color: var(--accent); overflow-wrap: anywhere; }
 
 .reading {
   flex: 1 1 560px;
