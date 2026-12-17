@@ -737,17 +737,34 @@ details[open] > summary .mk .minus { opacity: 1; }
 .card p { line-height: var(--ruled-line); }
 .card sup.cite { font-size: .62em; line-height: 0; margin-left: 1px; }
 .card sup.cite a { color: var(--accent); text-decoration: none; }
-.refs {
-  margin: 17px 0 0;
-  padding: 17px 0 0 20px;
+html { scroll-behavior: smooth; }
+#pif-refs, #pif-cite { scroll-margin-top: 110px; }
+.refs-sec {
+  margin-top: 68px;
+  padding-top: 17px;
   border-top: 1px solid var(--rule);
   font-family: var(--font-sans);
-  font-size: var(--fs-caption);
-  line-height: 17px;
   color: var(--ink-soft);
 }
-.refs li { margin-bottom: 7px; padding-left: 2px; }
+.refs-h {
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail);
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.refs {
+  margin: 0;
+  padding: 0 0 0 20px;
+  font-size: var(--fs-caption);
+  line-height: 20px;
+}
+.refs li { margin-bottom: 8px; padding-left: 2px; }
 .refs li::marker { color: var(--ink-mute); }
+.refs-back { margin: 12px 0 0; font-size: var(--fs-caption); }
+.refs-back a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .refs a { color: var(--accent); overflow-wrap: anywhere; }
 
 .reading {
