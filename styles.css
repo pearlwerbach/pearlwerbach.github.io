@@ -1059,3 +1059,7 @@ html { scroll-behavior: smooth; }
   .headshot { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 20%; height: auto; }
 }
 .id-deg .nw { white-space: nowrap; }
+/* A figure under a poster's Question and Finding */
+.pub-fig { flex: 1 1 100%; max-width: 560px; margin: 8px 0 0; }
+.pub-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.pub-fig figcaption { margin-top: 8px; font-size: var(--fs-detail); color: var(--ink-soft); }
