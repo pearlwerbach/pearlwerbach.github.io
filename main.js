@@ -18,14 +18,25 @@
     var copy = document.createElement('button');
     copy.type = 'button';
     copy.className = 'copybtn';
-    copy.textContent = 'Copy';
-    copy.setAttribute('aria-label', 'Copy email address');
+    var ICON_COPY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg>';
+    var ICON_DONE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    copy.innerHTML = ICON_COPY;
+    copy.setAttribute('aria-label', 'Copy email');
+    copy.title = 'Copy email';
     var t;
     copy.addEventListener('click', function () {
       function done() {
-        copy.textContent = 'Copied';
+        copy.innerHTML = ICON_DONE;
+        copy.classList.add('done');
+        copy.title = 'Copied';
+        copy.setAttribute('aria-label', 'Copied');
         clearTimeout(t);
-        t = setTimeout(function () { copy.textContent = 'Copy'; }, 1800);
+        t = setTimeout(function () {
+          copy.innerHTML = ICON_COPY;
+          copy.classList.remove('done');
+          copy.title = 'Copy email';
+          copy.setAttribute('aria-label', 'Copy email');
+        }, 1800);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(addr).then(done, function () {});
