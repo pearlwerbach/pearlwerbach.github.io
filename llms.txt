@@ -1,6 +1,6 @@
 # Pearl Werbach
 
-> I'm a neuroscience student at Berkeley with a computational background researching mechanisms underlying circadian disruption in individuals with bipolar disorder, and coordinating a trial for a novel cognitive remediation intervention targeting emotion dysregulation. In English, I want to build mechanistically informed interventions for mood disorders.
+> I'm a neuroscience student at Berkeley with a computational background. I research the mechanisms behind circadian disruption in bipolar disorder and coordinate an RCT of a novel cognitive remediation intervention for emotion dysregulation. My goal is to build mechanistically informed interventions for mood disorders.
 
 ## Education
 - UC Berkeley, B.A. Neuroscience, minor in Data Science (2024 – 2028)
