@@ -10,15 +10,15 @@
 
   /* Ink: plum-black family. Nothing lighter than --ink-mute for text */
   --ink: #2A2026;
-  --ink-soft: #625458;
-  --ink-mute: #6B5F64;
+  --ink-soft: #74676B;
+  --ink-mute: #74676B;
 
   /* The one accent */
   --accent: #87204A;
   --accent-tint: #F2DCE5;
 
   /* Lines */
-  --rule: #E2DADC;
+  --rule: #E2DBCD;
   --rule-outside: #C9C7BF;
 
   /* Scrapbook only (Now, Outside) */
@@ -163,7 +163,7 @@ a:hover { color: var(--accent); }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--paper);
+  background: var(--stone);
   border-bottom: 1px solid var(--stone-rule);
   color: var(--ink);
   padding: 16px 48px;
@@ -339,7 +339,7 @@ a:hover { color: var(--accent); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 74% 100%; /* hero.jpg = IMG_7144; bottom of the photo, Campanile kept in frame on phones */
+  object-position: 58% 28%; /* hero.jpg = Pearl presenting at the Stanford Precision Mental Health Symposium */
 }
 .hero-shade {
   position: absolute;
@@ -559,15 +559,17 @@ details[open] > summary .mk .minus { opacity: 1; }
   gap: 24px 40px;
   padding-bottom: 32px;
 }
+/* Every poster photo sits in the same 4:3 box so the rows read as a set */
 .pub-more .photo {
-  flex: 0 1 220px;
-  width: 220px;
+  flex: 0 1 400px;
+  width: 400px;
   max-width: 100%;
-  max-height: 300px;
+  aspect-ratio: 4 / 3;
+  height: auto;
   object-fit: cover;
   display: block;
 }
-.pub-more .photo.wide { flex-basis: 480px; width: 480px; max-height: 360px; }
+.pub-more .photo.wide { flex-basis: 400px; width: 400px; }
 .qf { flex: 1 1 360px; min-width: 0; max-width: 560px; display: flex; flex-direction: column; gap: 16px; }
 
 /* Height animation where the browser can do it; elsewhere rows open instantly */
@@ -1010,7 +1012,7 @@ html { scroll-behavior: smooth; }
 /* Safari/Firefox (no scroll timelines): main.js adds .rv-wait to below-the-fold .rv blocks and .rv-in when they enter. */
 .rv-wait { opacity: 0; transform: translateY(32px); transition: opacity 650ms ease, transform 750ms cubic-bezier(.2, .7, .2, 1); }
 .rv-wait.rv-in { opacity: 1; transform: none; }
-.qf .fnote { margin-top: 10px; color: var(--ink-soft); }
+.qf .fnote { margin-top: 10px; color: var(--ink); }
 
 /* Education: set apart from the experience rows as a soft panel, no rules */
 .edu .g-list { border-top: 0; background: var(--stone); padding: 4px 28px; }
@@ -1063,3 +1065,27 @@ html { scroll-behavior: smooth; }
 .pub-fig { flex: 1 1 100%; max-width: 560px; margin: 8px 0 0; }
 .pub-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
 .pub-fig figcaption { margin-top: 8px; font-size: var(--fs-detail); color: var(--ink-soft); }
+
+/* UC Berkeley block: a quiet stone panel, like a CV header, not a pill */
+.ident { border-top: 0; padding-top: 0; }
+.id-card { background: var(--stone); border-left: 3px solid var(--stone-rule); padding: 18px 22px 16px; }
+.id-card .id-school { margin-top: 0; }
+/* Contact and footer icons */
+.ic { width: 1em; height: 1em; flex: none; vertical-align: -0.14em; margin-right: 0.45em; }
+.ic-link { white-space: nowrap; }
+.c-row .ic, .ic-wrap .ic { color: var(--ink); }
+.ic-wrap { display: inline-block; }
+/* The neuron now lives in the footer, beside "say hi" */
+.site-foot .hi { display: flex; align-items: center; gap: 28px; }
+.site-foot .hi .foot-neuron { height: 64px; width: auto; transform: rotate(-4deg); }
+@media (max-width: 760px) { .site-foot .hi .foot-neuron { height: 44px; } }
+/* Pearl's handwritten how-to under "out and about" */
+.out-head .how { margin: 14px 0 0; line-height: 0; }
+.out-head .how img { display: block; width: min(440px, 92%); height: auto; }
+
+/* Hero on phones: keep the posters in frame beside Pearl, not just her */
+@media (max-width: 760px) { .hero > img { object-position: 33% 30%; } }
+/* Name in the hero and top bar, set in the site serif */
+.hero h1.hname { font-family: var(--font-serif); font-weight: 400; color: #fff; font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(0,0,0,.25); }
+.bar .mark-link.mark-serif { font-family: var(--font-serif); font-size: 22px; line-height: 1; color: var(--ink); text-decoration: none; }
+@media (max-width: 760px) { .bar .mark-link.mark-serif { font-size: 18px; } }
