@@ -977,3 +977,4 @@ details[open] > summary .mk .minus { opacity: 1; }
 /* Safari/Firefox (no scroll timelines): main.js adds .rv-wait to below-the-fold .rv blocks and .rv-in when they enter. */
 .rv-wait { opacity: 0; transform: translateY(32px); transition: opacity 650ms ease, transform 750ms cubic-bezier(.2, .7, .2, 1); }
 .rv-wait.rv-in { opacity: 1; transform: none; }
+.qf .fnote { margin-top: 10px; color: var(--ink-soft); }
