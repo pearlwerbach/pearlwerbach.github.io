@@ -285,7 +285,7 @@ a:hover { color: var(--accent); }
   flex: 1 1 640px;
   min-width: 0;
   margin: 0;
-  border-top: 1px solid var(--ink);
+  border-top: 3px solid var(--accent);
 }
 .c-row {
   border-bottom: 1px solid var(--rule);
@@ -978,3 +978,9 @@ details[open] > summary .mk .minus { opacity: 1; }
 .rv-wait { opacity: 0; transform: translateY(32px); transition: opacity 650ms ease, transform 750ms cubic-bezier(.2, .7, .2, 1); }
 .rv-wait.rv-in { opacity: 1; transform: none; }
 .qf .fnote { margin-top: 10px; color: var(--ink-soft); }
+
+/* Education: set apart from the experience rows as a soft panel, no rules */
+.edu .g-list { border-top: 0; background: var(--stone); padding: 4px 28px; }
+.edu .row { border-bottom: 0; }
+@media (max-width: 760px) { .edu .g-list { padding: 2px 16px; } }
+

@@ -190,6 +190,13 @@
     });
   });
   scrim.addEventListener('click', function () { focus = null; flipped = false; apply(); });
+  // Any click that isn't on the lifted photo puts it back, wherever on the page it lands
+  // (the veil only covers the photo stage). A click on another photo just closes, too.
+  document.addEventListener('click', function (e) {
+    if (!focus || focus.querySelector('.pbtn').contains(e.target)) return;
+    focus = null; flipped = false; apply();
+    if (e.target.closest && e.target.closest('.pbtn')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && focus) { var b = focus.querySelector('.pbtn'); focus = null; flipped = false; apply(); b.focus(); }
   });
