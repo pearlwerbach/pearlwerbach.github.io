@@ -93,10 +93,10 @@
 
   function layout() {
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    var mob = vw < 760, NAV = mob ? 45 : 65;
-    var SH = Math.max(420, Math.min(860, vh - NAV)), ROWS = Math.ceil(n / 2), RG = 290;
-    var k = mob ? (vw - 24) / 470 : Math.min(1, (vw - 24) / 1320, SH / 930);
-    var CH = Math.round(((ROWS - 1) * RG + 330) * k + 48), WH = mob ? CH : 4600;
+    var mob = vw < 760, bar = document.querySelector('.bar'), NAV = bar ? bar.offsetHeight : (mob ? 45 : 65);
+    var SH = Math.max(420, Math.min(860, vh - NAV)), ROWS = Math.ceil(n / 2), RG = mob ? 360 : 290;
+    var k = mob ? (vw - 24) / 600 : Math.min(1, (vw - 24) / 1420, SH / 950);
+    var CH = Math.round(((ROWS - 1) * RG + 410) * k + 48), WH = mob ? CH : 4600;
     L = { mob: mob, SH: SH, k: k, vw: vw };
 
     wrap.style.height = WH + 'px';
@@ -110,7 +110,7 @@
       if (mob) {
         // Order in the markup keeps the two landscape photos on different rows.
         var col = i % 2, row = Math.floor(i / 2), last = i === n - 1 && n % 2 === 1;
-        x = last ? 0 : (col ? 118 : -118) + ((i * 37) % 17) - 8;
+        x = last ? 0 : (col ? 150 : -150) + ((i * 37) % 17) - 8;
         y = (row - (ROWS - 1) / 2) * RG + ((i * 53) % 21) - 10;
       }
       c._x = x; c._y = y;
@@ -210,4 +210,118 @@
 
   window.addEventListener('resize', layout);
   layout();
+})();
+
+/* Work: show the small bar name only after the big hero name has scrolled under the bar. */
+(function () {
+  var mark = document.querySelector('.navin'), hero = document.querySelector('.hero');
+  if (!mark) return;
+  if (!hero) { mark.classList.add('on'); return; }
+  var name = hero.querySelector('h1') || hero, bar = document.querySelector('.bar');
+  function check() {
+    var limit = bar ? bar.offsetHeight : 60;
+    mark.classList.toggle('on', name.getBoundingClientRect().bottom < limit);
+  }
+  document.addEventListener('scroll', check, { capture: true, passive: true });
+  window.addEventListener('resize', check);
+  check();
+})();
+
+/* Work: + rows. Chromium animates the opening in CSS (::details-content). Safari and Firefox
+   would pop open, so animate the height and fade there. Skipped when reduced motion is on. */
+(function () {
+  if (window.CSS && CSS.supports && CSS.supports('interpolate-size: allow-keywords')) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var rows = [].slice.call(document.querySelectorAll('details.row'));
+  if (!rows.length || !Element.prototype.animate) return;
+  var EASE = 'cubic-bezier(.22, .8, .3, 1)', DUR = 420;
+  // The browser closes a same-name row instantly; take over that job so the closing row animates too.
+  rows.forEach(function (d) { var nm = d.getAttribute('name'); if (nm) { d.dataset.group = nm; d.removeAttribute('name'); } });
+
+  function run(d, opening) {
+    var m = d.querySelector('.more');
+    if (!m) { d.open = opening; return; }
+    if (d._anim) d._anim.cancel();
+    d._closing = !opening;
+    if (opening) d.open = true;
+    var h = m.scrollHeight;
+    m.style.overflow = 'hidden';
+    var a = m.animate(
+      opening ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
+              : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+      { duration: opening ? DUR : 300, easing: EASE });
+    d._anim = a;
+    var done = false;
+    function end() {
+      if (done || d._anim !== a) return;
+      done = true;
+      d._anim = null;
+      d._closing = false;
+      m.style.overflow = '';
+      if (!opening) d.open = false;
+    }
+    a.onfinish = end;
+    setTimeout(end, (opening ? DUR : 300) + 60); // in case a background tab never finishes the animation
+
+  }
+
+  rows.forEach(function (d) {
+    var s = d.querySelector('summary');
+    s.addEventListener('click', function (e) {
+      e.preventDefault();
+      var opening = !d.open || !!d._closing;
+      if (opening && d.dataset.group) {
+        rows.forEach(function (o) {
+          if (o !== d && o.open && !o._closing && o.dataset.group === d.dataset.group) run(o, false);
+        });
+      }
+      run(d, opening);
+    });
+  });
+})();
+
+/* Scroll effects for browsers without scroll-driven animations (Safari, Firefox).
+   Chromium runs these in CSS; this only fills in elsewhere. Off when reduced motion is on. */
+(function () {
+  if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Fade up into view: only blocks that start below the fold, so nothing on screen blinks at load.
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    [].forEach.call(document.querySelectorAll('.rv'), function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('rv-wait');
+      io.observe(el);
+    });
+  }
+
+  // Hero: the photo settles (zoom 1.14 to 1 over 900px) and the name lifts out (600px).
+  var hz = [].slice.call(document.querySelectorAll('.hz')), hx = [].slice.call(document.querySelectorAll('.hx'));
+  var vz = [].slice.call(document.querySelectorAll('.vz'));
+  if (!hz.length && !hx.length && !vz.length) return;
+  function clamp(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
+  function frame() {
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop, vh = window.innerHeight;
+    hz.forEach(function (el) { el.style.transform = 'scale(' + (1.14 - 0.14 * clamp(y / 900)) + ')'; });
+    vz.forEach(function (el) {
+      var r = el.getBoundingClientRect(), t = clamp((vh - r.top) / (vh + r.height));
+      el.style.transform = 'scale(' + (1.14 - 0.14 * t) + ')';
+    });
+    hx.forEach(function (el) {
+      var t = clamp(y / 600);
+      el.style.opacity = 1 - t;
+      el.style.transform = 'translateY(' + (-80 * t) + 'px)';
+    });
+  }
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
 })();

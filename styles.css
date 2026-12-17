@@ -166,7 +166,7 @@ a:hover { color: var(--accent); }
   background: var(--paper);
   border-bottom: 1px solid var(--stone-rule);
   color: var(--ink);
-  padding: 10px 48px;
+  padding: 16px 48px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -626,7 +626,6 @@ details[open] > summary .mk .minus { opacity: 1; }
   .hz { animation: settle linear both; animation-timeline: scroll(); animation-range: 0 900px; }
   .vz { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 0%; }
   .hx { animation: lift linear both; animation-timeline: scroll(); animation-range: 0 600px; }
-  .navin { animation: navin linear both; animation-timeline: scroll(); animation-range: 200px 480px; }
 }
 
 
@@ -848,17 +847,14 @@ details[open] > summary .mk .minus { opacity: 1; }
   position: absolute;
   inset: 0;
   transform: rotateY(180deg);
-  background: var(--paper);
+  background: var(--card);
   box-shadow: 0 2px 5px rgba(0,0,0,.18);
-  padding: 20px;
+  padding: 22px 18px;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  font-family: var(--font-sans);
+  align-items: center;
+  justify-content: center;
 }
-.face.back .b-text { font-size: var(--fs-body); line-height: 1.5; color: var(--ink); }
-.face.back .b-tag { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--ink-mute); }
+.face.back img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
 
 .scrim {
   position: absolute;
@@ -970,3 +966,14 @@ details[open] > summary .mk .minus { opacity: 1; }
   .hobbies ul { grid-template-columns: 1fr; }
   .deal { animation: none !important; }
 }
+
+/* Separator before "*co-first authors": a heavier dot than a middot */
+.authors .dot { font-size: .8em; margin: 0 .25em; position: relative; top: -.05em; }
+
+/* Work: the small name in the bar appears once the hero has scrolled away. */
+.navin { opacity: 0; visibility: hidden; transition: opacity 250ms ease, visibility 0s linear 250ms; }
+.navin.on { opacity: 1; visibility: visible; transition: opacity 250ms ease; }
+
+/* Safari/Firefox (no scroll timelines): main.js adds .rv-wait to below-the-fold .rv blocks and .rv-in when they enter. */
+.rv-wait { opacity: 0; transform: translateY(32px); transition: opacity 650ms ease, transform 750ms cubic-bezier(.2, .7, .2, 1); }
+.rv-wait.rv-in { opacity: 1; transform: none; }
