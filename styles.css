@@ -50,7 +50,7 @@
   --col-date: 190px;
   --col-mark: 28px;
   --mark: 18px;
-  --hero-h: min(920px, max(440px, calc(100svh - 240px)));
+  --hero-h: clamp(380px, 76vh, 800px);
   --headshot: 360px;
   --expand: 420ms cubic-bezier(.22, .8, .3, 1);
 }
@@ -353,7 +353,7 @@ a:hover { color: var(--accent); }
 
 /* ---------- Work: intro ---------- */
 
-.intro { padding: 112px 48px 96px; }
+.intro { padding: 64px 48px 96px; }
 .intro-in {
   max-width: 1100px;
   margin: 0 auto;
