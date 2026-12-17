@@ -1121,3 +1121,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 760px) { .m-hide { display: none; } .m-show { display: inline; } }
 /* Hero name: Literata at text optical size (Pearl's pick, option A) */
 .hero h1.hname { font-variation-settings: 'opsz' 18; letter-spacing: -0.015em; }
+/* Links sit closer to the intro (Pearl, 2026-12-17) */
+.intro-links { margin-top: 18px; }
+@media (max-width: 760px) { .intro-links { margin-top: 14px; } }
+@media (min-width: 960px) { .id-card .edu-more .facts { grid-template-rows: auto 1fr; } .id-card .edu-more .facts > div { align-self: start; } }
