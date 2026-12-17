@@ -178,7 +178,7 @@ a:hover { color: var(--accent); }
 }
 
 .bar .mark-link { display: block; line-height: 0; }
-.bar .mark-link img { display: block; height: 20px; width: auto; }
+.bar .mark-link img { display: block; height: 26px; width: auto; }
 
 .bar .nl {
   display: flex;
@@ -950,7 +950,7 @@ html { scroll-behavior: smooth; }
     font-size: clamp(13px, 4vw, 16px);
     z-index: 50;
   }
-  .bar .mark-link img { height: 13px; }
+  .bar .mark-link img { height: 17px; }
   .bar .nl {
     flex-wrap: nowrap;
     gap: 0 clamp(10px, 3.4vw, 18px);
