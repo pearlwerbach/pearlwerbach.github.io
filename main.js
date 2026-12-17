@@ -9,11 +9,39 @@
   if (!btn || !out) return;
   var user = 'pearl.banjo686';
   var host = ['silomails', 'com'];
-  btn.addEventListener('click', function () {
+  btn.addEventListener('click', function (e) {
     if (!user || !host.length) return;
-    out.textContent = user + String.fromCharCode(64) + host.join('.');
+    var addr = user + String.fromCharCode(64) + host.join('.');
+    var a = document.createElement('a');
+    a.href = 'mai' + 'lto:' + addr;
+    a.textContent = addr;
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'copybtn';
+    copy.textContent = 'Copy';
+    copy.setAttribute('aria-label', 'Copy email address');
+    var t;
+    copy.addEventListener('click', function () {
+      function done() {
+        copy.textContent = 'Copied';
+        clearTimeout(t);
+        t = setTimeout(function () { copy.textContent = 'Copy'; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(done, function () {});
+      } else {
+        var r = document.createRange(); r.selectNodeContents(a);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        try { if (document.execCommand('copy')) done(); } catch (e) {}
+        sel.removeAllRanges();
+      }
+    });
+    out.textContent = '';
+    out.appendChild(a);
+    out.appendChild(copy);
     out.hidden = false;
     btn.hidden = true;
+    if (e.detail === 0) a.focus(); // keyboard: keep focus in place of the vanished button
   });
 })();
 
@@ -45,7 +73,7 @@
   var scrim = spread.querySelector('.scrim');
   var cards = [].slice.call(spread.querySelectorAll('.deal'));
   var cues = [].slice.call(wrap.querySelectorAll('.cue'));
-  var ORDER = ['fox', 'flowers', 'wallplant', 'beach', 'canyon', 'tideflats', 'lakelog', 'child', 'flicker', 'logcreek', 'backpacking', 'birdhands', 'newt', 'hotsprings', 'calitent'];
+  var ORDER = ['fox', 'flowers', 'seacucumbers', 'beach', 'canyon', 'wateringhole', 'lakecali', 'flicker', 'logcreek', 'bouldering', 'jam', 'newt'];
   var n = cards.length;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var focus = null, flipped = false, L = {};
@@ -56,7 +84,7 @@
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var mob = vw < 760, NAV = mob ? 45 : 65;
     var SH = Math.max(420, Math.min(860, vh - NAV)), ROWS = Math.ceil(n / 2), RG = 290;
-    var k = mob ? (vw - 24) / 470 : Math.min(1, (vw - 24) / 1320, SH / 860);
+    var k = mob ? (vw - 24) / 470 : Math.min(1, (vw - 24) / 1320, SH / 930);
     var CH = Math.round(((ROWS - 1) * RG + 330) * k + 48), WH = mob ? CH : 4600;
     L = { mob: mob, SH: SH, k: k, vw: vw };
 
@@ -91,6 +119,33 @@
       el.style.top = mob ? '0px' : Math.round(SH + (WH - SH) * at / 100) + 'px';
     });
     apply();
+    dealJS();
+  }
+
+  // Safari and Firefox have no scroll-driven animations yet, so deal the pile from script there.
+  var scrollTL = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  function dealJS() {
+    if (scrollTL) return;
+    var off = L.mob || still, p = 1;
+    if (!off) {
+      var r = wrap.getBoundingClientRect(), span = r.height - window.innerHeight;
+      p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) * 100 : 100;
+    }
+    cards.forEach(function (c) {
+      if (off) { c.style.transform = ''; return; }
+      var a = parseFloat(c.style.getPropertyValue('--a')), b = parseFloat(c.style.getPropertyValue('--b'));
+      var t = Math.min(1, Math.max(0, (p - a) / (b - a)));
+      var rot = (+c.dataset.pr) + ((+c.dataset.r) - (+c.dataset.pr)) * t;
+      c.style.transform = 'translate(' + (c._x * t) + 'px,' + (c._y * t) + 'px) rotate(' + rot + 'deg)';
+    });
+  }
+  if (!scrollTL) {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; dealJS(); });
+    }, { passive: true });
   }
 
   function liftScale(c) {

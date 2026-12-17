@@ -24,8 +24,8 @@
   /* Scrapbook only (Now, Outside) */
   --ruling: #D6E0EC;
   --margin-line: #E7A3A3;
-  --tape: linear-gradient(180deg, rgba(255,255,255,.5), rgba(228,233,240,.32));
-  --tape-edge: rgba(150, 160, 180, .12);
+  --tape: linear-gradient(180deg, rgba(240,234,220,.86), rgba(226,218,200,.78));
+  --tape-edge: rgba(120, 105, 80, .14);
 
   /* Type */
   --font-serif: 'Literata', Georgia, serif;
@@ -126,6 +126,20 @@ a:hover { color: var(--accent); }
   text-underline-offset: 3px;
 }
 .linkbtn:hover { color: var(--accent); }
+.linkbtn[hidden], .email-out[hidden] { display: none; }
+.email-out { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.copybtn {
+  background: none;
+  border: 1px solid var(--rule);
+  padding: 2px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--ink-soft);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.copybtn:hover { color: var(--accent); border-color: var(--accent); }
 
 /* The one button style: outline, 44px, no fill, no radius */
 .btn {
@@ -145,7 +159,7 @@ a:hover { color: var(--accent); }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--stone);
+  background: var(--paper);
   border-bottom: 1px solid var(--stone-rule);
   color: var(--ink);
   padding: 10px 48px;
@@ -313,7 +327,7 @@ a:hover { color: var(--accent); }
   position: relative;
   height: var(--hero-h);
   overflow: hidden;
-  background: #2E3328;
+  background: #3a3633;
 }
 .hero > img {
   position: absolute;
@@ -321,7 +335,7 @@ a:hover { color: var(--accent); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 50%; /* hero.jpg is pre-cropped around 62% of the original */
+  object-position: 24% 50%; /* hero.jpg = IMG_7140; keeps the Campanile in frame on phones */
 }
 .hero-shade {
   position: absolute;
@@ -697,9 +711,10 @@ details[open] > summary .mk .minus { opacity: 1; }
 }
 .tape {
   position: absolute;
-  top: -10px;
-  width: 72px;
-  height: 20px;
+  top: -15px;
+  width: 112px;
+  height: 30px;
+  box-shadow: 0 1px 2px rgba(42,32,38,.10);
   background: var(--tape);
   border-left: 1px solid var(--tape-edge);
   border-right: 1px solid var(--tape-edge);
