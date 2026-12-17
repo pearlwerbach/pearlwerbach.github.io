@@ -1125,3 +1125,6 @@ html { scroll-behavior: smooth; }
 .intro-links { margin-top: 18px; }
 @media (max-width: 760px) { .intro-links { margin-top: 14px; } }
 @media (min-width: 960px) { .id-card .edu-more .facts { grid-template-rows: auto 1fr; } .id-card .edu-more .facts > div { align-self: start; } }
+/* Copyright line, quiet (Pearl, 2026-12-17) */
+.site-foot .copy, .credit .copy { max-width: var(--container); margin: 28px auto 0; font-family: var(--font-sans); font-size: var(--fs-caption); color: var(--ink-soft); }
+.credit .copy { margin-top: 10px; border-top: 0; padding-top: 0; }
