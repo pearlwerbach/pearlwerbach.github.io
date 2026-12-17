@@ -1128,3 +1128,10 @@ html { scroll-behavior: smooth; }
 /* Copyright line, quiet (Pearl, 2026-12-17) */
 .site-foot .copy, .credit .copy { max-width: var(--container); margin: 28px auto 0; font-family: var(--font-sans); font-size: var(--fs-caption); color: var(--ink-soft); }
 .credit .copy { margin-top: 10px; border-top: 0; padding-top: 0; }
+/* Email row: same height as the other rows; tap area kept with an invisible pad */
+.c-row .linkbtn, .c-row .email-out { min-height: 0; }
+.c-row .linkbtn { position: relative; font: inherit; line-height: inherit; }
+.c-row .linkbtn::after { content: ""; position: absolute; inset: -10px -8px; }
+/* Footer: neuron alone on the left, a little bigger (Pearl, 2026-12-17) */
+.site-foot .hi .foot-neuron { height: 84px; }
+@media (max-width: 760px) { .site-foot .hi .foot-neuron { height: 58px; } }
