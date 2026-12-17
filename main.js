@@ -84,7 +84,7 @@
   var scrim = spread.querySelector('.scrim');
   var cards = [].slice.call(spread.querySelectorAll('.deal'));
   var cues = [].slice.call(wrap.querySelectorAll('.cue'));
-  var ORDER = ['fox', 'flowers', 'seacucumbers', 'beach', 'canyon', 'wateringhole', 'lakecali', 'flicker', 'logcreek', 'bouldering', 'jam', 'newt'];
+  var ORDER = ['fox', 'flowers', 'seacucumbers', 'beach', 'canyon', 'lakecali', 'flicker', 'logcreek', 'bouldering', 'jam', 'newt'];
   var n = cards.length;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var focus = null, flipped = false, L = {};
