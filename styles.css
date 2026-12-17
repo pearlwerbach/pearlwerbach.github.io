@@ -573,13 +573,15 @@ details[open] > summary .mk .minus { opacity: 1; }
 /* Height animation where the browser can do it; elsewhere rows open instantly */
 @supports (interpolate-size: allow-keywords) {
   :root { interpolate-size: allow-keywords; }
-  details.row::details-content {
+  details.row::details-content,
+  details.edu-more::details-content {
     block-size: 0;
     opacity: 0;
     overflow: clip;
     transition: block-size var(--expand), opacity 260ms ease, content-visibility var(--expand) allow-discrete;
   }
-  details.row[open]::details-content {
+  details.row[open]::details-content,
+  details.edu-more[open]::details-content {
     block-size: auto;
     opacity: 1;
     transition: block-size var(--expand), opacity 360ms ease 80ms, content-visibility var(--expand) allow-discrete;
@@ -1015,3 +1017,40 @@ html { scroll-behavior: smooth; }
 .edu .row { border-bottom: 0; }
 @media (max-width: 760px) { .edu .g-list { padding: 2px 16px; } }
 
+
+/* Education: part of the intro, under the bio and links (Pearl, 2026-12-17) */
+.ident { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--rule); font-family: var(--font-sans); }
+.id-school { display: flex; align-items: center; gap: 12px; font-family: var(--font-serif); font-size: 26px; line-height: 1.2; color: var(--ink); }
+.id-school .seal { width: 30px; height: 30px; flex: none; }
+.id-deg { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: var(--fs-body); line-height: 1.4; color: var(--ink); }
+.id-meta { font-size: var(--fs-detail); color: var(--ink-soft); }
+.edu-more { margin-top: 14px; }
+.edu-more > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-nav); color: var(--ink-soft); }
+.edu-more > summary::-webkit-details-marker { display: none; }
+.edu-more > summary:hover { color: var(--accent); }
+.edu-mk img { display: block; width: 14px; height: auto; }
+.edu-mk .minus, .edu-more[open] .edu-mk .plus { display: none; }
+.edu-more[open] .edu-mk .minus { display: block; }
+.edu-more .facts { margin-top: 20px; }
+.edu-more .facts > div { margin: 0; }
+.id-list { list-style: none; margin: 0; padding: 0; }
+.id-list li { padding: 3px 0; }
+.id-list .nw { white-space: nowrap; }
+@media (min-width: 960px) {
+  .edu-more .facts {
+    display: grid; grid-template-columns: 1fr 2.2fr 1.4fr; gap: 24px 48px; max-width: none;
+    margin-left: calc(-1 * (var(--headshot) + 72px)); width: calc(100% + var(--headshot) + 72px);
+    margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule);
+  }
+}
+.id-note { margin-top: 6px; color: var(--ink-soft); }
+/* The open panel runs out under the photo, so only clip it vertically while it animates */
+@supports (interpolate-size: allow-keywords) {
+  details.edu-more::details-content { overflow: visible clip; overflow-x: visible; overflow-y: clip; }
+}
+/* Education hierarchy: school + years / degree / toggle */
+.id-school .id-when { margin-left: auto; font-family: var(--font-sans); font-size: var(--fs-detail); color: var(--ink-soft); }
+.id-deg { display: block; margin-top: 4px; color: var(--ink); }
+.ident .edu-more { margin-top: 18px; }
+.ident .edu-more > summary { font-size: var(--fs-detail); color: var(--accent); font-weight: 400; }
+.ident .edu-more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }

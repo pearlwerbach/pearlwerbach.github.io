@@ -84,7 +84,7 @@
   var scrim = spread.querySelector('.scrim');
   var cards = [].slice.call(spread.querySelectorAll('.deal'));
   var cues = [].slice.call(wrap.querySelectorAll('.cue'));
-  var ORDER = ['fox', 'flowers', 'seacucumbers', 'beach', 'canyon', 'lakecali', 'flicker', 'logcreek', 'bouldering', 'jam', 'newt'];
+  var ORDER = ['fox', 'flowers', 'seacucumbers', 'beach', 'canyon', 'lakecali', 'lake', 'flicker', 'logcreek', 'bouldering', 'jam', 'tart', 'newt'];
   var n = cards.length;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var focus = null, flipped = false, L = {};
@@ -239,14 +239,14 @@
 (function () {
   if (window.CSS && CSS.supports && CSS.supports('interpolate-size: allow-keywords')) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var rows = [].slice.call(document.querySelectorAll('details.row'));
+  var rows = [].slice.call(document.querySelectorAll('details.row, details.edu-more'));
   if (!rows.length || !Element.prototype.animate) return;
   var EASE = 'cubic-bezier(.22, .8, .3, 1)', DUR = 420;
   // The browser closes a same-name row instantly; take over that job so the closing row animates too.
   rows.forEach(function (d) { var nm = d.getAttribute('name'); if (nm) { d.dataset.group = nm; d.removeAttribute('name'); } });
 
   function run(d, opening) {
-    var m = d.querySelector('.more');
+    var m = d.querySelector('.more') || d.querySelector('.facts');
     if (!m) { d.open = opening; return; }
     if (d._anim) d._anim.cancel();
     d._closing = !opening;
