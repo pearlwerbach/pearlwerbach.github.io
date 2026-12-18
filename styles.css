@@ -1144,3 +1144,10 @@ html { scroll-behavior: smooth; }
 /* Line under the hero name (Pearl, 2026-12-18) */
 .hero h1.hname .hsub { display: block; margin-top: 12px; font-family: var(--font-sans); font-size: clamp(17px, 1.6vw, 22px); font-weight: 400; letter-spacing: 0; font-variation-settings: normal; }
 .intro-methods { margin-top: 12px; max-width: 640px; font-family: var(--font-sans); font-size: var(--fs-detail); line-height: var(--lh-detail); color: var(--ink-soft); }
+
+/* Contact: Cal.com booking link (option D, Pearl's pick 2026-12-18) */
+.c-intro .book { margin: 28px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.book-link { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-size: var(--fs-intro); font-weight: 500; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--stone-rule); padding-bottom: 4px; transition: border-color .2s, color .2s; }
+.book-link svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
+.book-link:hover, .book-link:focus-visible { color: var(--accent); border-color: var(--accent); }
+.book-hint { font-family: var(--font-sans); font-size: var(--fs-body); color: var(--ink-soft); }
