@@ -1157,3 +1157,10 @@ html { scroll-behavior: smooth; }
   .contact .c-block > h1 { font-size: 30px; }
   .contact .c-block > h2 { font-size: 22px; flex-basis: auto; max-width: none; width: auto; }
 }
+/* Contact rows a touch smaller (Pearl, 2026-12-18) */
+.contact .c-row dd { font-size: 18px; }
+.contact .c-row { padding: 16px 0; }
+@media (max-width: 760px) {
+  .contact .c-row dd { font-size: 18px; }
+  .contact .c-row { padding: 14px 0; }
+}
