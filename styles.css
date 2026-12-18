@@ -1141,3 +1141,6 @@ html { scroll-behavior: smooth; }
 .id-card .id-list li { padding-left: 16px; }
 @media (max-width: 760px) { .id-card .id-list li::before { top: calc(0.62em + 1px); } }
 .row .where .role { color: var(--ink); font-weight: 600; }
+/* Line under the hero name (Pearl, 2026-12-18) */
+.hero h1.hname .hsub { display: block; margin-top: 12px; font-family: var(--font-sans); font-size: clamp(17px, 1.6vw, 22px); font-weight: 400; letter-spacing: 0; font-variation-settings: normal; }
+.intro-methods { margin-top: 12px; max-width: 640px; font-family: var(--font-sans); font-size: var(--fs-detail); line-height: var(--lh-detail); color: var(--ink-soft); }
