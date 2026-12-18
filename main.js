@@ -7,8 +7,8 @@
   var btn = document.getElementById('show-email');
   var out = document.getElementById('email-out');
   if (!btn || !out) return;
-  var user = 'pearl.banjo686';
-  var host = ['silomails', 'com'];
+  var user = 'me';
+  var host = ['pearlwerbach', 'com'];
   btn.addEventListener('click', function (e) {
     if (!user || !host.length) return;
     var addr = user + String.fromCharCode(64) + host.join('.');
