@@ -1203,3 +1203,5 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 @media (max-width: 760px) { .intro { padding-bottom: 32px; } .jump { margin-bottom: 32px; } }
 .jump .jdot { color: var(--ink-soft); padding: 0 10px; }
 .record .group[id] { scroll-margin-top: 90px; }
+/* Education card reaches left to meet the photo (desktop only) */
+@media (min-width: 960px) { .id-card { margin-left: -72px; padding-left: calc(72px + 22px); } }
