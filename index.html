@@ -126,7 +126,7 @@
 <details class="row" name="record">
 <summary>
 <span class="when">Jan 2025 – now</span>
-<span class="main"><span class="title">N-ACT randomized controlled trial</span> <span class="where"><span class="role">Research Coordinator</span> · <a href="https://calm.berkeley.edu/">CALM Program</a>, UC Berkeley</span> <span class="sum">Coordinate a cognitive remediation RCT targeting affective executive function (n = 24). Lead and supervise its team of 15+ research assistants.</span></span>
+<span class="main"><span class="title">N-ACT randomized controlled trial</span> <span class="where"><span class="role">Research Coordinator</span> · <a href="https://calm.berkeley.edu/">CALM Program</a>, UC Berkeley</span> <span class="sum">Coordinate a cognitive remediation RCT targeting affective executive function (n = 43 at baseline, 24 completers). Lead and supervise its team of 15+ research assistants.</span></span>
 <span class="mk" aria-hidden="true"><img class="plus" src="img/plus.png" alt=""><img class="minus" src="img/minus.png" alt=""></span>
 </summary>
 <div class="more">
@@ -353,7 +353,7 @@
 <h4 class="sk-label">Neuro methods</h4>
 <div class="sk-grid">
 <div><p class="sk-t">fMRI acquisition</p><p class="sk-m">Help run 3T scan sessions as an operator in training: MRI safety screening, participant setup, real-time QC for head motion, signal dropout, ghosting, and slice coverage</p></div>
-<div><p class="sk-t">EEG analysis</p><p class="sk-m">Lempel-Ziv complexity (entropy) by frequency band, with mixed-effects models</p></div>
+<div><p class="sk-t">EEG analysis</p><p class="sk-m">Lempel-Ziv complexity (entropy) by frequency band in Python (antropy), with mixed-effects models (statsmodels)</p></div>
 <div><p class="sk-t">Psychophysiology</p><p class="sk-m">Electrodermal activity (skin conductance), pupillometry, and eye-tracking data acquired during affective cognitive control tasks</p></div>
 <div><p class="sk-t">Cognitive testing</p><p class="sk-m">NART, Digit Span Backward, n-back, and other neurocog tasks administered in person; PsychoPy, Inquisit, and E-Prime</p></div>
 </div>
@@ -372,7 +372,7 @@
 <div class="sk-row">
 <h4 class="sk-label">Code and data</h4>
 <div class="sk-grid">
-<div><p class="sk-t">Python</p><p class="sk-m">pandas, polars, NumPy, statsmodels, scikit-learn; data cleaning and scoring pipelines</p></div>
+<div><p class="sk-t">Python</p><p class="sk-m">pandas, polars, NumPy, SciPy, statsmodels, scikit-learn, antropy; data cleaning and scoring pipelines</p></div>
 <div><p class="sk-t">R</p><p class="sk-m">tidyverse, psych, lme4 and lmerTest; ggplot2 and sjPlot for data visualization</p></div>
 <div><p class="sk-t">Tools</p><p class="sk-m">SQL, SPSS, Git</p></div>
 <div><p class="sk-t">Research data</p><p class="sk-m">REDCap, Qualtrics, IRB protocols and amendments, adverse event reporting, safety monitoring</p></div>
@@ -395,7 +395,7 @@
 <footer class="site-foot">
 <div class="in">
 <p class="hi"><img class="foot-neuron" src="img/neuron.png" alt="" aria-hidden="true"></p>
-<div class="links"><a class="btn" href="contact.html">Get in touch →</a><a class="ic-link ic-only" aria-label="LinkedIn" href="https://www.linkedin.com/in/pearl-werbach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="ic-link" href="Pearl-Werbach-Resume.pdf" data-goatcounter-click="cv-download"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M5.5 1h8.8L20 6.7V21.5A1.5 1.5 0 0 1 18.5 23h-13A1.5 1.5 0 0 1 4 21.5v-19A1.5 1.5 0 0 1 5.5 1zM13.5 2.6V7.5h4.9zM7.5 11.2v1.6h9v-1.6zm0 3.6v1.6h9v-1.6zm0 3.6V20h6v-1.6z"/></svg>Resume (PDF)</a></div>
+<div class="links"><a class="btn" href="contact.html">Get in touch →</a><a class="ic-link ic-only" aria-label="LinkedIn" href="https://www.linkedin.com/in/pearl-werbach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="ic-link" href="Pearl-Werbach-Resume.pdf" data-goatcounter-click="cv-download"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M5.5 1h8.8L20 6.7V21.5A1.5 1.5 0 0 1 18.5 23h-13A1.5 1.5 0 0 1 4 21.5v-19A1.5 1.5 0 0 1 5.5 1zM13.5 2.6V7.5h4.9zM7.5 11.2v1.6h9v-1.6zm0 3.6v1.6h9v-1.6zm0 3.6V20h6v-1.6z"/></svg>Resume (PDF)</a><a class="ic-link" href="Pearl-Werbach-CV.pdf" data-goatcounter-click="cv-pdf-download"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M5.5 1h8.8L20 6.7V21.5A1.5 1.5 0 0 1 18.5 23h-13A1.5 1.5 0 0 1 4 21.5v-19A1.5 1.5 0 0 1 5.5 1zM13.5 2.6V7.5h4.9zM7.5 11.2v1.6h9v-1.6zm0 3.6v1.6h9v-1.6zm0 3.6V20h6v-1.6z"/></svg>CV (PDF)</a></div>
 
 
 </div>
