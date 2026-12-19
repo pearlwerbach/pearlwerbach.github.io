@@ -1227,3 +1227,6 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 
 /* Mobile education toggle label: drawn by CSS so page-text tools read "coursework" once */
 .edu-m-label::after { content: " and coursework"; white-space: pre; }
+
+/* Contact: open-to note in plum */
+.c-intro .aside.open-to { color: var(--accent); }
