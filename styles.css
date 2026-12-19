@@ -1188,3 +1188,12 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .c-intro .lede { font-size: 18px; line-height: 1.55; }
   .c-intro .aside { font-size: 16px; }
 }
+
+/* Skills bar under intro links */
+.skills-bar { margin: 14px 0 0; font-family: var(--font-sans); font-size: var(--fs-detail); line-height: var(--lh-detail); color: var(--ink); }
+.skills-bar .sb-lab { color: var(--ink-soft); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; font-weight: 600; margin-right: 6px; }
+.row.pub.also > summary .title { color: var(--ink-soft); }
+.more ul.also-list { list-style: none; padding: 0; gap: 16px; max-width: 760px; }
+.also-list .title, .also-list .authors, .also-list .date { display: block; }
+.also-list .title { font-size: var(--fs-body); }
+.also-list .authors, .also-list .date { color: var(--ink-soft); font-size: var(--fs-detail); line-height: var(--lh-detail); }
