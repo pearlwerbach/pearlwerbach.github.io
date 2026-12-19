@@ -1224,3 +1224,6 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .intro-in:has(.edu-more[open]) > .headshot { align-self: flex-start; }
 }
 @media (max-width: 760px) { .intro-text .seeking { font-size: var(--fs-detail); line-height: 1.5; } }
+
+/* Mobile education toggle label: drawn by CSS so page-text tools read "coursework" once */
+.edu-m-label::after { content: " and coursework"; white-space: pre; }
