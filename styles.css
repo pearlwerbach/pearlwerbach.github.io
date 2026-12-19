@@ -1218,3 +1218,8 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 /* More room under the last course when the education panel is open */
 .id-card:has(.edu-more[open]) { padding-bottom: 36px; }
 @media (max-width: 760px) { .id-card:has(.edu-more[open]) { padding-bottom: 28px; } }
+/* Keep the photo's bottom level with the card when the intro text runs taller (desktop, panel closed) */
+@media (min-width: 960px) {
+  .intro-in > .headshot { align-self: stretch; height: auto; object-fit: cover; object-position: 50% 25%; }
+  .intro-in:has(.edu-more[open]) > .headshot { align-self: flex-start; }
+}
