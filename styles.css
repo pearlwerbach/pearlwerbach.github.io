@@ -1198,3 +1198,4 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 .also-list .title { font-size: var(--fs-body); }
 .also-list .authors, .also-list .date { color: var(--ink-soft); font-size: var(--fs-detail); line-height: var(--lh-detail); }
 .c-row dd.c-pair { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.site-foot .doc-pair { display: inline-flex; flex-wrap: nowrap; gap: 24px; align-items: center; }
