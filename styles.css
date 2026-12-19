@@ -1223,3 +1223,4 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .intro-in > .headshot { align-self: stretch; height: auto; object-fit: cover; object-position: 50% 25%; }
   .intro-in:has(.edu-more[open]) > .headshot { align-self: flex-start; }
 }
+@media (max-width: 760px) { .intro-text .seeking { font-size: var(--fs-detail); line-height: 1.5; } }
