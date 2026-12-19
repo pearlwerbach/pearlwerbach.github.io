@@ -1164,3 +1164,27 @@ html { scroll-behavior: smooth; }
   .contact .c-row dd { font-size: 18px; }
   .contact .c-row { padding: 14px 0; }
 }
+
+/* Thinner plum link underlines, phone and desktop (Pearl, 2026-12-18) */
+a, .linkbtn { text-decoration-thickness: 1px; }
+
+/* Phone layout batch (Pearl, 2026-12-18) */
+@media (max-width: 760px) {
+  /* Work: keep the + clear of poster titles (pub rows had lost the right padding) */
+  .row.pub > summary { padding-right: 36px; }
+  /* Work: smaller section titles and intro */
+  .group > h3 { font-size: 26px; }
+  .bio { font-size: 18px; line-height: 1.55; }
+  /* Work: GPA on its own line, no dot */
+  .id-deg .nw { display: block; margin-top: 2px; }
+  .id-deg .gpa-dot { display: none; }
+  /* Now: smaller body text, more room between headings and the taped cards */
+  .spr > li, .reading { font-size: 16px; }
+  .spr .k { font-size: 17px; }
+  .now-sec .cards, .now-sec .scraps { padding-top: 44px; }
+  /* Outside: no how-to text under "Out and about" */
+  .out-head .how { display: none; }
+  /* Contact: smaller body text */
+  .c-intro .lede { font-size: 18px; line-height: 1.55; }
+  .c-intro .aside { font-size: 16px; }
+}
