@@ -1207,3 +1207,11 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 @media (min-width: 960px) { .id-card { margin-left: -72px; padding-left: calc(72px + 22px); } }
 .jump .ji { white-space: nowrap; }
 @media (max-width: 760px) { .jump { font-size: 15px; } .jump .jdot { padding: 0 6px; } .jump .jlab { margin-right: 8px; } }
+/* Card meets the photo's bottom edge, drops its left bar, and runs to the window's right edge (desktop only) */
+@media (min-width: 960px) {
+  .intro { overflow-x: clip; }
+  .intro-text { display: flex; flex-direction: column; min-height: calc(var(--headshot) * 1000 / 720); }
+  .intro-text > .intro-links { margin-bottom: 32px; }
+  .intro-text > .ident { margin-top: auto; }
+  .id-card { border-left: 0; margin-right: calc(-1 * max(48px, (100vw - 1100px) / 2)); padding-right: calc(22px + max(48px, (100vw - 1100px) / 2)); }
+}
