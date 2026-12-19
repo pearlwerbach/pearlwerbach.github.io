@@ -332,3 +332,8 @@
   window.addEventListener('resize', onScroll);
   frame();
 })();
+
+// Safari shows the keyboard focus ring on a summary after a mouse click; skip focus on mouse press so the ring is for keyboard users only.
+document.addEventListener('mousedown', function (e) {
+  if (e.button === 0 && e.target.closest && e.target.closest('summary')) e.preventDefault();
+});

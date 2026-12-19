@@ -1215,3 +1215,6 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .intro-text > .ident { margin-top: auto; }
   .id-card { border-left: 0; margin-right: calc(-1 * max(48px, (100vw - 1100px) / 2)); padding-right: calc(22px + max(48px, (100vw - 1100px) / 2)); }
 }
+/* More room under the last course when the education panel is open */
+.id-card:has(.edu-more[open]) { padding-bottom: 36px; }
+@media (max-width: 760px) { .id-card:has(.edu-more[open]) { padding-bottom: 28px; } }
