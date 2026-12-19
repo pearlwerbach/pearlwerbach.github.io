@@ -1200,3 +1200,6 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 .c-row dd.c-pair { display: flex; flex-wrap: wrap; gap: 8px 32px; }
 .site-foot .doc-pair { display: inline-flex; flex-wrap: nowrap; gap: 24px; align-items: center; }
 .now-head .seeking { flex: 1 1 100%; margin: 0; font-size: var(--fs-body); line-height: var(--ruled-line); color: var(--ink); }
+.jump { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 0; margin: 0 0 24px; font-family: var(--font-sans); font-size: var(--fs-detail); line-height: var(--lh-detail); }
+.jump .jdot { color: var(--ink-soft); padding: 0 10px; }
+.record .group[id] { scroll-margin-top: 90px; }
