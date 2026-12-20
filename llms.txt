@@ -18,8 +18,8 @@
 - [Now](https://pearlwerbach.com/now.html): what I'm working on now
 - [Outside the lab](https://pearlwerbach.com/outside.html)
 - [Contact](https://pearlwerbach.com/contact.html): if you're working on something in the precision mental health/clinical or computational affective neuroscience realm, I'd love to hear about it
-- [Resume (PDF)](https://pearlwerbach.com/Pearl-Werbach-Resume.pdf)
-- [CV (PDF)](https://pearlwerbach.com/Pearl-Werbach-CV.pdf)
+- [Resume (PDF)](https://pearlwerbach.com/Pearl-Werbach-Resume-Public.pdf)
+- [CV (PDF)](https://pearlwerbach.com/Pearl-Werbach-CV-Public.pdf)
 
 ## Elsewhere
 - LinkedIn: https://www.linkedin.com/in/pearl-werbach
