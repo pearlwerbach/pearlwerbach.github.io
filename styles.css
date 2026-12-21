@@ -1230,3 +1230,13 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 
 /* Contact: open-to note in plum */
 .c-intro .aside.open-to { color: var(--accent); }
+
+/* Phones: intro text and links come before the portrait, so visitors reach words before a second photo (Pearl, 2026-12-21) */
+@media (max-width: 760px) {
+  .intro-in { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; }
+  .intro-text { display: contents; }
+  .intro-text > .bio { order: 1; }
+  .intro-text > .intro-links { order: 2; }
+  .intro-in > .headshot { order: 3; flex: none; width: 100%; margin-top: 32px; }
+  .intro-text > .ident { order: 4; }
+}
