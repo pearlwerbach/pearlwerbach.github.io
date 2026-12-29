@@ -1023,7 +1023,6 @@ html { scroll-behavior: smooth; }
 /* Education: part of the intro, under the bio and links (Pearl, 2026-12-17) */
 .ident { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--rule); font-family: var(--font-sans); }
 .id-school { display: flex; align-items: center; gap: 12px; font-family: var(--font-serif); font-size: 26px; line-height: 1.2; color: var(--ink); }
-.id-school .seal { width: 30px; height: 30px; flex: none; }
 .id-deg { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: var(--fs-body); line-height: 1.4; color: var(--ink); }
 .id-meta { font-size: var(--fs-detail); color: var(--ink-soft); }
 .edu-more { margin-top: 14px; }
