@@ -1323,3 +1323,13 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .intro-in > .headshot { order: 3; flex: none; width: 100%; margin-top: 32px; }
   .intro-text > .ident { order: 4; }
 }
+
+/* Wider Work page on big screens: section titles sit further left, and an open
+   poster card uses the venue column too, so its photo and text sit side by side
+   (Pearl, 2026-12-29) */
+@media (min-width: 961px) {
+  .record { max-width: 1360px; }
+  .intro-in { max-width: 1264px; }
+  .pubs .row.pub > .more { padding-left: 0; }
+  .pub-more .qf { flex-basis: 320px; }
+}
