@@ -295,11 +295,19 @@ a:hover { color: var(--accent); }
 .bar .nl a:hover { color: var(--accent); }
 
 .bar [aria-current="page"] {
+  position: relative;
   font-weight: 400;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 7px;
+}
+/* The current page's underline is its own element so it can slide to the
+   next tab when you change pages (Pearl, 2026-12-29) */
+.bar .nav-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--accent);
+  view-transition-name: nav-line;
 }
 
 /* ---------- Footer (Work, Now, Outside) ---------- */
@@ -1332,4 +1340,19 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .intro-in { max-width: 1264px; }
   .pubs .row.pub > .more { padding-left: 0; }
   .pub-more .qf { flex-basis: 320px; }
+}
+
+/* Page changes: the bar stays put, the underline slides to the new tab, and
+   the rest of the page fades quickly. Browsers without cross-page view
+   transitions switch instantly, as before. */
+@view-transition { navigation: auto; }
+.bar { view-transition-name: site-bar; }
+::view-transition-group(nav-line) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(.22, .8, .3, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 160ms; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
 }
