@@ -143,7 +143,7 @@
   --col-date: 190px;
   --col-mark: 28px;
   --mark: 18px;
-  --hero-h: clamp(380px, 76vh, 800px);
+  --hero-h: clamp(360px, 60vh, 640px);
   --headshot: 360px;
   --expand: 420ms cubic-bezier(.22, .8, .3, 1);
 }
@@ -156,7 +156,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 /* Phones: size by the small viewport so the layout doesn't jump when the address bar hides. */
 @supports (height: 1svh) {
-  :root { --hero-h: clamp(380px, 76svh, 800px); }
+  :root { --hero-h: clamp(360px, 60svh, 640px); }
 }
 
 body {
