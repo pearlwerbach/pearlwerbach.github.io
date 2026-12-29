@@ -1,8 +1,7 @@
 /* Pearl Werbach · small page scripts. No libraries. */
 
-/* Contact: build the email address on click so it never sits in the HTML.
-   Fill in the site-only alias (Firefox Relay or SimpleLogin) below before launch,
-   split at the @ so the full address never appears as one string. */
+/* Contact: build the email address on click so it never sits in the HTML
+   as one string. */
 (function () {
   var btn = document.getElementById('show-email');
   var out = document.getElementById('email-out');
