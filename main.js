@@ -293,20 +293,6 @@
   if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Fade up into view: only blocks that start below the fold, so nothing on screen blinks at load.
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    [].forEach.call(document.querySelectorAll('.rv'), function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight) return;
-      el.classList.add('rv-wait');
-      io.observe(el);
-    });
-  }
-
   // Hero: the photo settles (zoom 1.14 to 1 over 900px) and the name lifts out (600px).
   var hz = [].slice.call(document.querySelectorAll('.hz')), hx = [].slice.call(document.querySelectorAll('.hx'));
   var vz = [].slice.call(document.querySelectorAll('.vz'));
