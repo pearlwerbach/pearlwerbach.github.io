@@ -1335,6 +1335,7 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .intro-in { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; }
   .intro-text { display: contents; }
   .intro-text > .bio { order: 1; }
+  .intro-text > .seeking { order: 1; }
   .intro-text > .intro-links { order: 2; }
   .intro-in > .headshot { order: 3; flex: none; width: 100%; margin-top: 32px; }
   .intro-text > .ident { order: 4; }
