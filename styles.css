@@ -307,7 +307,7 @@ a:hover { color: var(--accent); }
   bottom: 0;
   height: 1.5px;
   background: var(--accent);
-  view-transition-name: nav-line;
+  transform-origin: 0 50%;
 }
 
 /* ---------- Footer (Work, Now, Outside) ---------- */
@@ -1347,17 +1347,7 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .pub-more .qf { flex-basis: 320px; }
 }
 
-/* Page changes: the bar stays put, the underline slides to the new tab, and
-   the rest of the page fades quickly. Browsers without cross-page view
-   transitions switch instantly, as before. */
-@view-transition { navigation: auto; }
-.bar { view-transition-name: site-bar; }
-::view-transition-group(nav-line) {
-  animation-duration: 360ms;
-  animation-timing-function: cubic-bezier(.22, .8, .3, 1);
-}
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 160ms; }
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-}
+/* Page changes: the underline starts under the tab you clicked and glides to the
+   new one. main.js sets the starting spot; this is the easing (Pearl, 2026-12-30). */
+.bar .nav-line.glide { transition: transform 280ms cubic-bezier(.25, .8, .35, 1); }
+@media (prefers-reduced-motion: reduce) { .bar .nav-line.glide { transition: none; } }

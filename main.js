@@ -233,6 +233,38 @@
   check();
 })();
 
+/* Nav underline: remember where it was when a tab is clicked, then on the new
+   page start it there and let it glide over (Pearl, 2026-12-30). Works in every
+   browser, since it doesn't rely on cross-page view transitions. */
+(function () {
+  var nl = document.querySelector('.bar .nl');
+  var line = nl && nl.querySelector('.nav-line');
+  if (!line) return;
+  var KEY = 'navLineFrom';
+  function spot(el) {
+    var r = el.getBoundingClientRect(), n = nl.getBoundingClientRect();
+    return { x: r.left - n.left, w: r.width };
+  }
+  [].forEach.call(nl.querySelectorAll('a'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      try { sessionStorage.setItem(KEY, JSON.stringify(spot(line))); } catch (err) {}
+    });
+  });
+  var from = null;
+  try { from = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (err) {}
+  if (!from || !from.w) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var to = spot(line);
+  if (Math.abs(from.x - to.x) < 2 || !to.w) return;
+  line.style.transform = 'translateX(' + (from.x - to.x) + 'px) scaleX(' + (from.w / to.w) + ')';
+  line.getBoundingClientRect();
+  requestAnimationFrame(function () {
+    line.classList.add('glide');
+    line.style.transform = '';
+  });
+})();
+
 /* Intro photo: on wide screens it takes the height of the text beside it. Hold that
    height while the education panel opens, so the photo stays still instead of
    growing and shrinking (Pearl, 2026-12-30). */
