@@ -1340,7 +1340,7 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 @media (min-width: 961px) {
   .record { max-width: 1360px; }
   .intro-in { max-width: 1264px; }
-  .pubs .row.pub > .more { padding-left: 0; }
+  .pubs .row.pub > .pub-more { padding-left: 0; }
   .pub-more .qf { flex-basis: 320px; }
 }
 
