@@ -1284,10 +1284,13 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 }
 
 .row.pub.also > summary .title { color: var(--ink-soft); }
-.more ul.also-list { list-style: none; padding: 0; gap: 16px; max-width: 760px; }
+/* Contributing-author posters: title, then authors, then the venue as a quieter
+   italic line, with room between entries (Pearl, 2026-12-30) */
+.more ul.also-list { list-style: none; padding: 0; gap: 26px; max-width: 760px; }
 .also-list .title, .also-list .authors, .also-list .date { display: block; }
-.also-list .title { font-size: var(--fs-body); }
-.also-list .authors, .also-list .date { color: var(--ink-soft); font-size: var(--fs-detail); line-height: var(--lh-detail); }
+.also-list .title { font-size: 17px; line-height: 1.4; }
+.also-list .authors { margin-top: 4px; color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
+.also-list .date { margin-top: 2px; color: #8f8387; font-size: var(--fs-caption); line-height: var(--lh-caption); font-style: italic; }
 .c-row dd.c-pair { display: flex; flex-wrap: wrap; gap: 8px 32px; }
 .site-foot .doc-pair { display: inline-flex; flex-wrap: nowrap; gap: 24px; align-items: center; }
 .intro-text .seeking { max-width: 640px; margin-top: 1em; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--accent); }
