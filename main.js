@@ -381,8 +381,8 @@ document.addEventListener('mousedown', function (e) {
   if (e.button === 0 && e.target.closest && e.target.closest('summary')) e.preventDefault();
 });
 
-/* Footer neuron: click to fire it. CSS runs the spark and twitch; this restarts
-   them on each click and sends five vesicles across the footer, in a lane just
+/* Footer neuron: click to fire it. CSS runs the spark; this restarts
+   it on each click and sends five vesicles across the footer, in a lane just
    under the links (or just above them if there's no room), at an even speed
    until they leave the edge (Pearl, 2026-12-30). */
 (function () {
