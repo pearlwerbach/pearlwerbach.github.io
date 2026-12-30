@@ -398,8 +398,8 @@ document.addEventListener('mousedown', function (e) {
     var linksEl = foot.querySelector('.links');
     var links = linksEl ? linksEl.getBoundingClientRect() : n;
     var sx = n.left + n.width * 0.9 - f.left, sy = n.top + n.height * 0.22 - f.top;
-    var lane = links.bottom - f.top + 16;
-    if (lane > f.height - 8) lane = links.top - f.top - 16;
+    var lane = links.bottom - f.top + 32;
+    if (lane > f.height - 12) lane = links.top - f.top - 28;
     var endX = f.width + 30, dx = endX - sx;
     for (var i = 0; i < 5; i++) {
       var v = document.createElement('span');
