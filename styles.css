@@ -607,6 +607,7 @@ a:hover { color: var(--accent); }
 }
 .row .venue > span { display: block; color: var(--ink); }
 .row .venue > .date { margin-top: 4px; color: var(--ink-soft); }
+.row .venue > .date:first-child { margin-top: 0; }
 .row .authors {
   display: block;
   margin-top: 8px;
