@@ -1349,5 +1349,5 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 
 /* Page changes: the underline starts under the tab you clicked and glides to the
    new one. main.js sets the starting spot; this is the easing (Pearl, 2026-12-30). */
-.bar .nav-line.glide { transition: transform 280ms cubic-bezier(.25, .8, .35, 1); }
+.bar .nav-line.glide { transition: transform 340ms cubic-bezier(.25, .8, .35, 1); }
 @media (prefers-reduced-motion: reduce) { .bar .nav-line.glide { transition: none; } }

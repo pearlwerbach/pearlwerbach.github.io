@@ -258,11 +258,18 @@
   var to = spot(line);
   if (Math.abs(from.x - to.x) < 2 || !to.w) return;
   line.style.transform = 'translateX(' + (from.x - to.x) + 'px) scaleX(' + (from.w / to.w) + ')';
-  line.getBoundingClientRect();
-  requestAnimationFrame(function () {
+  // Let the browser actually show the new page with the line at the old tab
+  // before it starts moving. Starting in the same frame as the first paint made
+  // the glide finish before anything was on screen, so it looked like a jump.
+  function go() {
+    line.getBoundingClientRect();
     line.classList.add('glide');
     line.style.transform = '';
-  });
+  }
+  function afterPaint() {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(go, 60); }); });
+  }
+  afterPaint();
 })();
 
 /* Intro photo: on wide screens it takes the height of the text beside it. Hold that
