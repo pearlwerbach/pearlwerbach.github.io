@@ -1351,3 +1351,28 @@ a, .linkbtn { text-decoration-thickness: 1px; }
    new one. main.js sets the starting spot; this is the easing (Pearl, 2026-12-30). */
 .bar .nav-line.glide { transition: transform 340ms cubic-bezier(.25, .8, .35, 1); }
 @media (prefers-reduced-motion: reduce) { .bar .nav-line.glide { transition: none; } }
+
+/* Footer neuron you can click: a gold spark races down the axon, the end
+   twitches, then vesicles drift right across the footer under the links
+   (Pearl's pick, version D, 2026-12-30). main.js makes the vesicles. */
+.site-foot { position: relative; overflow: hidden; }
+.site-foot .neuron { all: unset; cursor: pointer; display: inline-block; border-radius: 8px; -webkit-tap-highlight-color: transparent; --spark: #ffb02e; --spark-core: #fffbe8; }
+.site-foot .neuron:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.site-foot .neuron .nw { position: relative; display: block; height: 84px; aspect-ratio: 900 / 377; transform: rotate(-4deg); }
+@media (max-width: 760px) { .site-foot .neuron .nw { height: 58px; } }
+.site-foot .hi .neuron img, .site-foot .neuron svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.site-foot .neuron .base { -webkit-mask: linear-gradient(90deg, #000 84.5%, transparent 84.5%); mask: linear-gradient(90deg, #000 84.5%, transparent 84.5%); }
+.site-foot .neuron .term { clip-path: inset(0 0 0 84.5%); transform-origin: 85.3% 25.5%; }
+.site-foot .neuron svg .n, .site-foot .neuron svg .soma { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.site-foot .neuron.go .soma { animation: n-soma .22s ease-out; }
+.site-foot .neuron.go .n { animation: n-zap .32s ease-out calc(.08s + var(--i) * 45ms) both; }
+.site-foot .neuron.go .term { animation: n-twitch .34s ease-out .46s; }
+.site-foot .ves { position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--accent); pointer-events: none; opacity: 0; }
+@keyframes n-soma { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.3); } }
+@keyframes n-zap { 0% { opacity: 0; transform: scale(.3); } 20% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(.8); } }
+@keyframes n-twitch { 0% { transform: rotate(0); } 30% { transform: rotate(-9deg); } 60% { transform: rotate(6deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .site-foot .neuron.go .soma, .site-foot .neuron.go .n, .site-foot .neuron.go .term { animation: none; }
+  .site-foot .neuron.go .n:last-child { animation: n-glow .6s ease-out; }
+  @keyframes n-glow { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
+}

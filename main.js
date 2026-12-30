@@ -380,3 +380,40 @@
 document.addEventListener('mousedown', function (e) {
   if (e.button === 0 && e.target.closest && e.target.closest('summary')) e.preventDefault();
 });
+
+/* Footer neuron: click to fire it. CSS runs the spark and twitch; this restarts
+   them on each click and sends five vesicles across the footer, in a lane just
+   under the links (or just above them if there's no room), at an even speed
+   until they leave the edge (Pearl, 2026-12-30). */
+(function () {
+  var btn = document.querySelector('.site-foot .neuron');
+  if (!btn) return;
+  var foot = btn.closest('.site-foot');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.addEventListener('click', function () {
+    btn.classList.remove('go'); void btn.offsetWidth; btn.classList.add('go');
+    if (still || !Element.prototype.animate) return;
+    var f = foot.getBoundingClientRect();
+    var n = btn.querySelector('.nw').getBoundingClientRect();
+    var linksEl = foot.querySelector('.links');
+    var links = linksEl ? linksEl.getBoundingClientRect() : n;
+    var sx = n.left + n.width * 0.9 - f.left, sy = n.top + n.height * 0.22 - f.top;
+    var lane = links.bottom - f.top + 16;
+    if (lane > f.height - 8) lane = links.top - f.top - 16;
+    var endX = f.width + 30, dx = endX - sx;
+    for (var i = 0; i < 5; i++) {
+      var v = document.createElement('span');
+      v.className = 'ves';
+      foot.appendChild(v);
+      var y = lane + (i % 2 ? 5 : -3) + i, wob = i % 2 ? 6 : -6;
+      var a = v.animate([
+        { transform: 'translate(' + sx + 'px,' + sy + 'px) scale(.4)', opacity: 0 },
+        { transform: 'translate(' + (sx + dx * .08) + 'px,' + (sy - 10 + i * 6) + 'px) scale(1)', opacity: .95, offset: .08 },
+        { transform: 'translate(' + (sx + dx * .4) + 'px,' + (y + wob) + 'px) scale(1)', opacity: .9, offset: .4 },
+        { transform: 'translate(' + (sx + dx * .75) + 'px,' + (y - wob) + 'px) scale(.95)', opacity: .9, offset: .75 },
+        { transform: 'translate(' + endX + 'px,' + y + 'px) scale(.95)', opacity: .9 }
+      ], { duration: 1700 + i * 120, delay: 760 + i * 90, easing: 'linear', fill: 'both' });
+      a.onfinish = (function (el) { return function () { el.remove(); }; })(v);
+    }
+  });
+})();
