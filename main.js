@@ -233,6 +233,25 @@
   check();
 })();
 
+/* Intro photo: on wide screens it takes the height of the text beside it. Hold that
+   height while the education panel opens, so the photo stays still instead of
+   growing and shrinking (Pearl, 2026-12-30). */
+(function () {
+  var photo = document.querySelector('.intro-in > .headshot');
+  var edu = document.querySelector('.id-card .edu-more');
+  if (!photo || !edu || !window.matchMedia) return;
+  var wide = window.matchMedia('(min-width: 960px)');
+  function hold() {
+    if (!wide.matches) { photo.style.height = ''; return; }
+    if (edu.open) return;
+    photo.style.height = '';
+    photo.style.height = photo.getBoundingClientRect().height + 'px';
+  }
+  var s = edu.querySelector('summary');
+  if (s) s.addEventListener('click', hold, true);
+  window.addEventListener('resize', function () { if (!edu.open) photo.style.height = ''; });
+})();
+
 /* Work: + rows. Chromium animates the opening in CSS (::details-content). Safari and Firefox
    would pop open, so animate the height and fade there. Skipped when reduced motion is on. */
 (function () {

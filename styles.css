@@ -1312,7 +1312,8 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 @media (min-width: 960px) {
   /* The photo takes the text's height and crops from the bottom, so the education card sits close under the links (Pearl, 2026-12-29) */
   .intro-in > .headshot { align-self: stretch; height: auto; object-fit: cover; object-position: 50% 10%; contain: size; }
-  .intro-in:has(.edu-more[open]) > .headshot { align-self: flex-start; contain: none; }
+  /* Opening the education panel keeps the photo's height (main.js holds it), so it no longer jumps (Pearl, 2026-12-30) */
+  .intro-in:has(.edu-more[open]) > .headshot { align-self: flex-start; }
 }
 @media (max-width: 760px) { .intro-text .seeking { font-size: var(--fs-detail); line-height: 1.5; } }
 
