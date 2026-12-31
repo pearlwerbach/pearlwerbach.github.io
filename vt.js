@@ -6,8 +6,9 @@
   if (!opts[pick]) pick = 'name';
   document.documentElement.setAttribute('data-vt', pick);
   try { if (/[?&]slow=1/.test(location.search)) sessionStorage.setItem('vtSlow', '1'); if (/[?&]slow=0/.test(location.search)) sessionStorage.removeItem('vtSlow');
-    if (sessionStorage.getItem('vtSlow')) document.documentElement.style.setProperty('--vt-dur', '6s'); } catch (e) {}
-  window.addEventListener('pagereveal', function (e) { document.documentElement.setAttribute('data-vt-ran', e.viewTransition ? 'yes' : 'no'); });
+    if (sessionStorage.getItem('vtSlow')) document.documentElement.style.setProperty('--vt-dur', '12s'); } catch (e) {}
+  var ran = '';
+  window.addEventListener('pagereveal', function (e) { ran = e.viewTransition ? 'animated' : 'no transition'; var t = document.getElementById('vt-ran'); if (t) t.textContent = ran; });
   document.addEventListener('DOMContentLoaded', function () {
     var box = document.createElement('div');
     box.setAttribute('style', 'position:fixed;left:12px;bottom:12px;z-index:99;display:flex;gap:6px;padding:6px;border-radius:10px;background:rgba(20,20,24,.82);font:13px/1 system-ui,sans-serif;view-transition-name:vt-preview');
@@ -18,6 +19,7 @@
       b.setAttribute('style', 'padding:7px 10px;border-radius:7px;text-decoration:none;color:' + (k === pick ? '#14141a;background:#fff' : '#fff'));
       box.appendChild(b);
     });
+    if (sessionStorage.getItem('vtSlow')) { var t = document.createElement('span'); t.id = 'vt-ran'; t.textContent = ran; t.setAttribute('style', 'color:#fff;padding:7px 6px'); box.appendChild(t); }
     document.body.appendChild(box);
   });
 })();
