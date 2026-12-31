@@ -1417,11 +1417,9 @@ html { scrollbar-gutter: stable; }
 /* ---------- Page changes between Work and the other pages (Pearl, 2026-12-31) ----------
    Work is the only page with the big photo, so its bar sits low and the others' sits at the top.
    Before, the page swapped in one frame: the photo vanished and the bar jumped most of a screen.
-   Now the bar travels between the two spots and the photo goes with it. vt.js sets the classes
-   and the distances. html[data-vt] picks the motion:
-   shade = the photo stays still and its bottom edge rolls up into the bar, or down out of it;
-   slide = the photo moves up or down with the bar, like a fast scroll;
-   name  = shade, and the big name flies into the bar's small one (and back). */
+   Now the bar travels between the two spots and the photo goes with it like a window shade: the
+   photo stays still and its bottom edge rolls up into the bar, or down out of it (Pearl's pick).
+   vt.js sets the classes and the distances. */
 
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
@@ -1431,16 +1429,11 @@ html { scrollbar-gutter: stable; }
 .bar { view-transition-name: site-bar; }
 .bar .nav-line { view-transition-name: nav-line; }
 .hero { view-transition-name: hero; }
-.hname .hn { display: inline-block; }
-html[data-vt="name"].vt-name-hero .hname .hn,
-html[data-vt="name"].vt-name-bar .bar .navin,
-html[data-vt="name"] body:not(.work) .bar .mark-link { view-transition-name: pname; }
 
-/* Keep the photo under the bar, and the underline and flying name over it */
+/* Keep the photo under the bar, and the underline over it */
 ::view-transition-group(hero) { z-index: 1; }
 ::view-transition-group(site-bar) { z-index: 2; }
 ::view-transition-group(nav-line) { z-index: 3; }
-::view-transition-group(pname) { z-index: 4; }
 
 /* One speed and curve for everything that moves in a Work page change */
 html.vt-from-work::view-transition-group(*),
@@ -1462,29 +1455,17 @@ html.vt-to-work::view-transition-new(root) { animation-name: vt-root-in; }
 @keyframes vt-root-in { 0% { transform: translateY(calc(-1 * var(--vt-drop))); opacity: 0; } 35% { opacity: 1; } 100% { transform: none; opacity: 1; } }
 @keyframes vt-fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
 
-/* Shade (and name): the photo stays put; its bottom edge follows the bar */
-html:is([data-vt="shade"], [data-vt="name"]).vt-from-work::view-transition-old(hero) { animation: vt-shade-close var(--vt-dur) var(--vt-ease) both; }
-html:is([data-vt="shade"], [data-vt="name"]).vt-to-work::view-transition-new(hero) { animation: vt-shade-open var(--vt-dur) var(--vt-ease) both; }
+/* The photo stays put; its bottom edge follows the bar */
+html.vt-from-work::view-transition-old(hero) { animation: vt-shade-close var(--vt-dur) var(--vt-ease) both; }
+html.vt-to-work::view-transition-new(hero) { animation: vt-shade-open var(--vt-dur) var(--vt-ease) both; }
 @keyframes vt-shade-close { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 calc(100% - var(--vt-scroll)) 0); } }
 @keyframes vt-shade-open { from { clip-path: inset(0 0 calc(100% - var(--vt-scroll)) 0); } to { clip-path: inset(0 0 0 0); } }
 
-/* Slide: the photo moves with the bar */
-html[data-vt="slide"].vt-from-work::view-transition-old(hero) { animation: vt-slide-up var(--vt-dur) var(--vt-ease) both; }
-html[data-vt="slide"].vt-to-work::view-transition-new(hero) { animation: vt-slide-down var(--vt-dur) var(--vt-ease) both; }
-@keyframes vt-slide-up { from { transform: none; } to { transform: translateY(calc(-1 * var(--vt-drop))); } }
-@keyframes vt-slide-down { from { transform: translateY(calc(-1 * var(--vt-drop))); } to { transform: none; } }
-
-/* Name: white on the photo, ink in the bar; crossfade the two while it flies */
-html[data-vt="name"]::view-transition-old(pname),
-html[data-vt="name"]::view-transition-new(pname) { height: 100%; object-fit: contain; }
-
 /* Browsers without cross-document view transitions (older Firefox): the same motion, on arrival only */
 .arrive-work .hero { z-index: 1; animation: vt-shade-open-fb var(--vt-dur) var(--vt-ease) both; }
-html[data-vt="slide"].arrive-work .hero { animation-name: vt-slide-down-fb; }
 .arrive-work .bar, .arrive-work main, .arrive-work .site-foot { animation: vt-ride-down-fb var(--vt-dur) var(--vt-ease) both; }
 .arrive-page main, .arrive-page .site-foot { animation: vt-rise-fb 360ms cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes vt-shade-open-fb { from { clip-path: inset(0 0 100% 0); } }
-@keyframes vt-slide-down-fb { from { transform: translateY(calc(-1 * var(--hero-h))); } }
 @keyframes vt-ride-down-fb { from { transform: translateY(calc(-1 * var(--hero-h))); } }
 @keyframes vt-rise-fb { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) {

@@ -15,13 +15,8 @@
   if (crossDoc) html.classList.add('vt-cross');
 
   function q(sel) { return document.querySelector(sel); }
-  function heroNameShowing() {
-    var bar = q('.bar'), name = q('.hname .hn');
-    if (!bar || !name) return false;
-    return name.getBoundingClientRect().bottom > bar.getBoundingClientRect().height;
-  }
   function clearVt() {
-    html.classList.remove('vt-from-work', 'vt-to-work', 'vt-name-hero', 'vt-name-bar');
+    html.classList.remove('vt-from-work', 'vt-to-work');
     html.style.removeProperty('--vt-drop');
     html.style.removeProperty('--vt-scroll');
   }
@@ -35,8 +30,6 @@
       if (page === 'work' && bar) {
         info.drop = Math.max(0, Math.round(bar.getBoundingClientRect().top));
         info.scroll = Math.max(0, Math.round(window.scrollY || 0));
-        // The name that flies: the big one if it's on screen, else the small one in the bar.
-        html.classList.add(heroNameShowing() ? 'vt-name-hero' : 'vt-name-bar');
       }
       try { sessionStorage.setItem(KEY, JSON.stringify(info)); } catch (err) {}
       // If the user comes back to this page from the back/forward cache, start clean.
@@ -53,7 +46,7 @@
       if (page === 'work' && info.from !== 'work' && bar) {
         html.style.setProperty('--vt-drop', Math.max(0, Math.round(bar.getBoundingClientRect().top)) + 'px');
         html.style.setProperty('--vt-scroll', Math.max(0, Math.round(window.scrollY || 0)) + 'px');
-        html.classList.add('vt-to-work', heroNameShowing() ? 'vt-name-hero' : 'vt-name-bar');
+        html.classList.add('vt-to-work');
       } else if (info.from === 'work' && page !== 'work') {
         html.style.setProperty('--vt-drop', (info.drop || 0) + 'px');
         html.style.setProperty('--vt-scroll', (info.scroll || 0) + 'px');
