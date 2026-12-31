@@ -1404,3 +1404,8 @@ a, .linkbtn { text-decoration-thickness: 1px; }
 .edu-more[open] .edu-mk .minus { opacity: 1; }
 details.closing > summary .mk .plus, details.edu-more.closing .edu-mk .plus { opacity: 1; }
 details.closing > summary .mk .minus, details.edu-more.closing .edu-mk .minus { opacity: 0; }
+
+/* Contact: same footer and neuron as the other pages; the credit line sits where the links would be,
+   since Contact already lists LinkedIn, the resume and the CV just above (Pearl, 2026-12-31) */
+.c-foot .c-credit { max-width: 420px; font-size: var(--fs-caption); line-height: 1.5; color: var(--ink); }
+.c-foot .c-credit .copy { display: block; max-width: none; margin: 6px 0 0; color: var(--ink-soft); }
