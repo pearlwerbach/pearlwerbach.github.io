@@ -12,7 +12,15 @@
     if (f) { var st = document.createElement('style'); st.textContent = '::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-play-state:paused!important;animation-delay:calc(-' + f + ' * var(--vt-dur))!important}'; document.head.appendChild(st); }
   } catch (e) {}
   var ran = '';
-  window.addEventListener('pagereveal', function (e) { ran = e.viewTransition ? 'animated' : 'no transition'; var t = document.getElementById('vt-ran'); if (t) t.textContent = ran; });
+  function show(s) { ran = s; var t = document.getElementById('vt-ran'); if (t) t.textContent = s; }
+  window.addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition) return show('no transition');
+    show('starting ' + document.documentElement.className);
+    e.viewTransition.ready.then(function () {
+      var a = document.getAnimations().filter(function (x) { return x.effect && x.effect.pseudoElement; }).map(function (x) { return x.effect.pseudoElement.replace('::view-transition-', '') + ':' + (x.animationName || ''); });
+      show('running ' + document.documentElement.className + ' | ' + a.join(' '));
+    }, function (err) { show('skipped: ' + err.name + ' ' + err.message); });
+  });
   document.addEventListener('DOMContentLoaded', function () {
     var box = document.createElement('div');
     box.setAttribute('style', 'position:fixed;left:12px;bottom:12px;z-index:99;display:flex;gap:6px;padding:6px;border-radius:10px;background:rgba(20,20,24,.82);font:13px/1 system-ui,sans-serif;view-transition-name:vt-preview');
