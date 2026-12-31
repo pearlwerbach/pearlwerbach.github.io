@@ -1,3 +1,24 @@
+/* PREVIEW ONLY (not for the live site): pick the motion with ?vt=shade|slide|name, remembered across pages. */
+(function () {
+  var opts = { shade: '1 · Shade', slide: '2 · Slide', name: '3 · Shade + name' };
+  var m = location.search.match(/[?&]vt=(shade|slide|name)/), pick = null;
+  try { if (m) localStorage.setItem('vtPreview', m[1]); pick = localStorage.getItem('vtPreview'); } catch (e) {}
+  if (!opts[pick]) pick = 'name';
+  document.documentElement.setAttribute('data-vt', pick);
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = document.createElement('div');
+    box.setAttribute('style', 'position:fixed;left:12px;bottom:12px;z-index:99;display:flex;gap:6px;padding:6px;border-radius:10px;background:rgba(20,20,24,.82);font:13px/1 system-ui,sans-serif;view-transition-name:vt-preview');
+    Object.keys(opts).forEach(function (k) {
+      var b = document.createElement('a');
+      b.textContent = opts[k];
+      b.href = location.pathname + '?vt=' + k;
+      b.setAttribute('style', 'padding:7px 10px;border-radius:7px;text-decoration:none;color:' + (k === pick ? '#14141a;background:#fff' : '#fff'));
+      box.appendChild(b);
+    });
+    document.body.appendChild(box);
+  });
+})();
+
 /* Page changes between Work and the other pages (Pearl, 2026-12-31).
    Loaded in <head> without defer, so it runs before the first paint.
 
