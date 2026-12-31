@@ -1409,3 +1409,7 @@ details.closing > summary .mk .minus, details.edu-more.closing .edu-mk .minus { 
    since Contact already lists LinkedIn, the resume and the CV just above (Pearl, 2026-12-31) */
 .c-foot .c-credit { max-width: 420px; font-size: var(--fs-caption); line-height: 1.5; color: var(--ink); }
 .c-foot .c-credit .copy { display: block; max-width: none; margin: 6px 0 0; color: var(--ink-soft); }
+
+/* Keep room for the scrollbar on every page, so short pages (Contact) don't sit wider than long ones.
+   Without it the whole nav shifted sideways on the way to or from Contact, under the sliding line (Pearl, 2026-12-31) */
+html { scrollbar-gutter: stable; }
