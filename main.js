@@ -254,6 +254,8 @@
   var from = null;
   try { from = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (err) {}
   if (!from || !from.w) return;
+  // Browsers with cross-document view transitions slide the line themselves (vt.js, styles.css).
+  if (document.documentElement.classList.contains('vt-cross')) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var to = spot(line);
   if (Math.abs(from.x - to.x) < 2 || !to.w) return;
