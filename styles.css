@@ -1155,7 +1155,7 @@ html { scroll-behavior: smooth; }
 /* A figure under a poster's Question and Finding */
 .pub-fig { flex: 1 1 100%; max-width: 560px; margin: 8px 0 0; }
 .pub-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
-.pub-fig figcaption { margin-top: 8px; font-size: var(--fs-detail); color: var(--ink-soft); }
+.pub-fig figcaption { margin-top: 8px; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--ink-soft); } /* same size as the Now page notebook captions (Pearl, 2026-12-31) */
 
 /* UC Berkeley block: a quiet stone panel, like a CV header, not a pill */
 .ident { border-top: 0; padding-top: 0; }
