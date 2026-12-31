@@ -1385,3 +1385,9 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   details.edu-more::details-content { display: flow-root; padding-top: .1px; }
 }
 @media (prefers-reduced-motion: reduce) { .id-card { transition: none; } }
+/* Education card: keep the date and the divider inside the bio's column, so the card's text lines up with the intro above it; the open panel keeps the full width (Pearl, 2026-12-31) */
+@media (min-width: 960px) {
+  .id-card .id-school, .id-card .id-deg { max-width: 618px; }
+  .id-card .edu-more { border-top: 0; position: relative; }
+  .id-card .edu-more::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; max-width: 618px; border-top: 1px solid var(--stone-rule); }
+}
