@@ -1443,17 +1443,12 @@ html.vt-from-work::view-transition-new(*),
 html.vt-to-work::view-transition-old(*),
 html.vt-to-work::view-transition-new(*) { animation-duration: var(--vt-dur); animation-timing-function: var(--vt-ease); }
 
-/* Leaving Work: the old page rides up with the bar and fades; the new page shows through underneath */
-html.vt-from-work::view-transition-old(root) { animation-name: vt-root-up; }
-html.vt-from-work::view-transition-new(root) { animation: vt-fade-in var(--vt-dur) ease-out both; }
-/* Coming to Work: the content rides down with the bar */
-html.vt-to-work::view-transition-old(root) { animation-name: vt-root-down; }
-html.vt-to-work::view-transition-new(root) { animation-name: vt-root-in; }
-
-@keyframes vt-root-up { 0% { transform: none; opacity: 1; } 60% { opacity: 0; } 100% { transform: translateY(calc(-1 * var(--vt-drop))); opacity: 0; } }
-@keyframes vt-root-down { 0% { transform: none; opacity: 1; } 60% { opacity: 0; } 100% { transform: translateY(var(--vt-drop)); opacity: 0; } }
-@keyframes vt-root-in { 0% { transform: translateY(calc(-1 * var(--vt-drop))); opacity: 0; } 35% { opacity: 1; } 100% { transform: none; opacity: 1; } }
-@keyframes vt-fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+/* The rest of the page changes in place with no fade (a fade made the intro photo ghost in and out,
+   Pearl 2026-12-31): the old page is gone at once, and the photo and bar do all the moving */
+html.vt-from-work::view-transition-old(root),
+html.vt-to-work::view-transition-old(root) { animation: none; opacity: 0; }
+html.vt-from-work::view-transition-new(root),
+html.vt-to-work::view-transition-new(root) { animation: none; opacity: 1; }
 
 /* The photo stays put; its bottom edge follows the bar */
 html.vt-from-work::view-transition-old(hero) { animation: vt-shade-close var(--vt-dur) var(--vt-ease) both; }
@@ -1464,10 +1459,8 @@ html.vt-to-work::view-transition-new(hero) { animation: vt-shade-open var(--vt-d
 /* Browsers without cross-document view transitions (older Firefox): the same motion, on arrival only */
 .arrive-work .hero { z-index: 1; animation: vt-shade-open-fb var(--vt-dur) var(--vt-ease) both; }
 .arrive-work .bar, .arrive-work main, .arrive-work .site-foot { animation: vt-ride-down-fb var(--vt-dur) var(--vt-ease) both; }
-.arrive-page main, .arrive-page .site-foot { animation: vt-rise-fb 360ms cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes vt-shade-open-fb { from { clip-path: inset(0 0 100% 0); } }
 @keyframes vt-ride-down-fb { from { transform: translateY(calc(-1 * var(--hero-h))); } }
-@keyframes vt-rise-fb { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) {
-  .arrive-work .hero, .arrive-work .bar, .arrive-work main, .arrive-work .site-foot, .arrive-page main, .arrive-page .site-foot { animation: none; }
+  .arrive-work .hero, .arrive-work .bar, .arrive-work main, .arrive-work .site-foot { animation: none; }
 }

@@ -66,7 +66,6 @@
     if (nav && nav.type === 'reload') return;
     var fromWork = /\/(index\.html)?$/.test(ref.pathname);
     if (page === 'work' && !fromWork) html.classList.add('arrive-work');
-    else if (page !== 'work') html.classList.add('arrive-page');
-    setTimeout(function () { html.classList.remove('arrive-work', 'arrive-page'); }, 900);
+    setTimeout(function () { html.classList.remove('arrive-work'); }, 900);
   } catch (err) {}
 })();
