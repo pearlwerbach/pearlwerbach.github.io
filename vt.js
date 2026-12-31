@@ -7,6 +7,10 @@
   document.documentElement.setAttribute('data-vt', pick);
   try { if (/[?&]slow=1/.test(location.search)) sessionStorage.setItem('vtSlow', '1'); if (/[?&]slow=0/.test(location.search)) sessionStorage.removeItem('vtSlow');
     if (sessionStorage.getItem('vtSlow')) document.documentElement.style.setProperty('--vt-dur', '12s'); } catch (e) {}
+  try { var fz = location.search.match(/[?&]freeze=(0?\.\d+)/); if (fz) sessionStorage.setItem('vtFreeze', fz[1]); if (/[?&]freeze=off/.test(location.search)) sessionStorage.removeItem('vtFreeze');
+    var f = sessionStorage.getItem('vtFreeze');
+    if (f) { var st = document.createElement('style'); st.textContent = '::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-play-state:paused!important;animation-delay:calc(-' + f + ' * var(--vt-dur))!important}'; document.head.appendChild(st); }
+  } catch (e) {}
   var ran = '';
   window.addEventListener('pagereveal', function (e) { ran = e.viewTransition ? 'animated' : 'no transition'; var t = document.getElementById('vt-ran'); if (t) t.textContent = ran; });
   document.addEventListener('DOMContentLoaded', function () {
