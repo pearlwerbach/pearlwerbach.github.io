@@ -300,7 +300,7 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var rows = [].slice.call(document.querySelectorAll('details.row, details.edu-more'));
   if (!rows.length || !Element.prototype.animate) return;
-  var EASE = 'cubic-bezier(.22, .8, .3, 1)', DUR = 420;
+  var EASE = 'cubic-bezier(.4, 0, .2, 1)', DUR = 480; // same glide as styles.css --expand
   // The browser closes a same-name row instantly; take over that job so the closing row animates too.
   rows.forEach(function (d) { var nm = d.getAttribute('name'); if (nm) { d.dataset.group = nm; d.removeAttribute('name'); } });
 
@@ -318,7 +318,7 @@
     var a = m.animate(
       opening ? [{ height: '0px', marginTop: '0px', opacity: 0 }, { height: h + 'px', marginTop: mt, opacity: 1 }]
               : [{ height: h + 'px', marginTop: mt, opacity: 1 }, { height: '0px', marginTop: '0px', opacity: 0 }],
-      { duration: opening ? DUR : 300, easing: EASE });
+      { duration: opening ? DUR : 380, easing: EASE });
     d._anim = a;
     var done = false;
     function end() {
@@ -331,7 +331,7 @@
       if (!opening) d.open = false;
     }
     a.onfinish = end;
-    setTimeout(end, (opening ? DUR : 300) + 60); // in case a background tab never finishes the animation
+    setTimeout(end, (opening ? DUR : 380) + 60); // in case a background tab never finishes the animation
 
   }
 

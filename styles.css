@@ -145,7 +145,7 @@
   --mark: 18px;
   --hero-h: clamp(360px, 60vh, 640px);
   --headshot: 360px;
-  --expand: 420ms cubic-bezier(.22, .8, .3, 1);
+  --expand: 480ms cubic-bezier(.4, 0, .2, 1); /* even glide, so content below (the footer too) moves with the row instead of being shoved in the first frames (Pearl, 2026-12-31) */
 }
 
 /* ---------- Base ---------- */
@@ -689,13 +689,13 @@ details[open] > summary .mk .minus { opacity: 1; }
     block-size: 0;
     opacity: 0;
     overflow: clip;
-    transition: block-size var(--expand), opacity 260ms ease, content-visibility var(--expand) allow-discrete;
+    transition: block-size var(--expand), opacity 240ms ease, content-visibility var(--expand) allow-discrete;
   }
   details.row[open]::details-content,
   details.edu-more[open]::details-content {
     block-size: auto;
     opacity: 1;
-    transition: block-size var(--expand), opacity 360ms ease 80ms, content-visibility var(--expand) allow-discrete;
+    transition: block-size var(--expand), opacity 380ms ease, content-visibility var(--expand) allow-discrete;
   }
 }
 
