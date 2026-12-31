@@ -309,10 +309,13 @@
     d._closing = !opening;
     if (opening) d.open = true;
     var h = m.scrollHeight;
+    // Animate the panel's top margin too, so nothing snaps into place when it finishes (Pearl, 2026-12-31)
+    var mt = getComputedStyle(m).marginTop;
+    d.classList.toggle('closing', !opening);
     m.style.overflow = 'hidden';
     var a = m.animate(
-      opening ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
-              : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+      opening ? [{ height: '0px', marginTop: '0px', opacity: 0 }, { height: h + 'px', marginTop: mt, opacity: 1 }]
+              : [{ height: h + 'px', marginTop: mt, opacity: 1 }, { height: '0px', marginTop: '0px', opacity: 0 }],
       { duration: opening ? DUR : 300, easing: EASE });
     d._anim = a;
     var done = false;
@@ -322,6 +325,7 @@
       d._anim = null;
       d._closing = false;
       m.style.overflow = '';
+      d.classList.remove('closing');
       if (!opening) d.open = false;
     }
     a.onfinish = end;

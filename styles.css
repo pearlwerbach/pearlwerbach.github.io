@@ -1313,8 +1313,9 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .id-card { border-left: 0; margin-right: calc(-1 * max(48px, (100vw - 1100px) / 2)); padding-right: calc(22px + max(48px, (100vw - 1100px) / 2)); }
 }
 /* More room under the last course when the education panel is open */
-.id-card:has(.edu-more[open]) { padding-bottom: 36px; }
-@media (max-width: 760px) { .id-card:has(.edu-more[open]) { padding-bottom: 28px; } }
+.id-card { transition: padding-bottom var(--expand); }
+.id-card:has(.edu-more[open]:not(.closing)) { padding-bottom: 36px; }
+@media (max-width: 760px) { .id-card:has(.edu-more[open]:not(.closing)) { padding-bottom: 28px; } }
 /* Keep the photo's bottom level with the card when the intro text runs taller (desktop, panel closed) */
 @media (min-width: 960px) {
   /* The photo takes the text's height and crops from the bottom, so the education card sits close under the links (Pearl, 2026-12-29) */
@@ -1376,3 +1377,11 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .site-foot .neuron.go .n:last-child { animation: n-glow .6s ease-out; }
   @keyframes n-glow { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
 }
+
+/* Closing the education panel: keep the facts' top margin inside the animating box, so it shrinks with it
+   instead of vanishing in one step at the end, which made the Jump to line hop (Pearl, 2026-12-31) */
+@supports (interpolate-size: allow-keywords) {
+  details.row::details-content,
+  details.edu-more::details-content { display: flow-root; padding-top: .1px; }
+}
+@media (prefers-reduced-motion: reduce) { .id-card { transition: none; } }
