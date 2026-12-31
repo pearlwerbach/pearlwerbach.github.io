@@ -1391,3 +1391,16 @@ a, .linkbtn { text-decoration-thickness: 1px; }
   .id-card .edu-more { border-top: 0; position: relative; }
   .id-card .edu-more::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; max-width: 618px; border-top: 1px solid var(--stone-rule); }
 }
+
+/* Footer neuron: one spark per click, each in its own group so several can run at once (Pearl, 2026-12-31) */
+.site-foot .neuron svg .pulse .soma { animation: n-soma .22s ease-out both; }
+.site-foot .neuron svg .pulse .n { animation: n-zap .32s ease-out calc(.08s + var(--i) * 45ms) both; }
+
+/* Open/close marks: the education toggle fades between + and − like the other rows, and in browsers
+   where main.js runs the close, the − turns back to + as the close starts, not when it ends (Pearl, 2026-12-31) */
+.edu-mk { display: inline-grid; }
+.edu-mk img { grid-area: 1 / 1; transition: opacity 200ms ease; }
+.edu-mk .minus, .edu-more[open] .edu-mk .plus { display: block; opacity: 0; }
+.edu-more[open] .edu-mk .minus { opacity: 1; }
+details.closing > summary .mk .plus, details.edu-more.closing .edu-mk .plus { opacity: 1; }
+details.closing > summary .mk .minus, details.edu-more.closing .edu-mk .minus { opacity: 0; }

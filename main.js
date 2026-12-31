@@ -394,8 +394,21 @@ document.addEventListener('mousedown', function (e) {
   if (!btn) return;
   var foot = btn.closest('.site-foot');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Each click sends its own spark down the axon, so quick clicks can have
+  // several in flight at once (Pearl, 2026-12-31). Reduced motion keeps the single soft glow.
+  var svg = btn.querySelector('svg');
+  var parts = svg ? [].slice.call(svg.querySelectorAll('.soma, .n')) : [];
+  function spark() {
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'pulse');
+    g.setAttribute('fill', 'url(#spark-g)');
+    parts.forEach(function (p) { g.appendChild(p.cloneNode(false)); });
+    svg.appendChild(g);
+    setTimeout(function () { g.remove(); }, 1000);
+  }
   btn.addEventListener('click', function () {
-    btn.classList.remove('go'); void btn.offsetWidth; btn.classList.add('go');
+    if (still || !svg) { btn.classList.remove('go'); void btn.offsetWidth; btn.classList.add('go'); }
+    else spark();
     if (still || !Element.prototype.animate) return;
     var f = foot.getBoundingClientRect();
     var n = btn.querySelector('.nw').getBoundingClientRect();
