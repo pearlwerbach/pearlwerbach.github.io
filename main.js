@@ -419,15 +419,19 @@ document.addEventListener('mousedown', function (e) {
     var sx = n.left + n.width * 0.9 - f.left, sy = n.top + n.height * 0.22 - f.top;
     var lane = links.bottom - f.top + 32;
     if (lane > f.height - 12) lane = links.top - f.top - 28;
+    // Phones: the links sit under the neuron, so any lane below them means the dots fall through
+    // the links on the way. Keep them up at the axon terminal's height, clear of all text (Pearl, 2027-01-01).
+    var stacked = links.top >= n.bottom - 4;
+    if (stacked) lane = Math.min(sy + 6, links.top - f.top - 24);
     var endX = f.width + 30, dx = endX - sx;
     for (var i = 0; i < 5; i++) {
       var v = document.createElement('span');
       v.className = 'ves';
       foot.appendChild(v);
-      var y = lane + (i % 2 ? 5 : -3) + i, wob = i % 2 ? 6 : -6;
+      var y = lane + (stacked ? (i % 2 ? 2 : -2) : (i % 2 ? 5 : -3) + i), wob = (stacked ? 3 : 6) * (i % 2 ? 1 : -1);
       var a = v.animate([
         { transform: 'translate(' + sx + 'px,' + sy + 'px) scale(.4)', opacity: 0 },
-        { transform: 'translate(' + (sx + dx * .08) + 'px,' + (sy - 10 + i * 6) + 'px) scale(1)', opacity: .95, offset: .08 },
+        { transform: 'translate(' + (sx + dx * .08) + 'px,' + (stacked ? y : sy - 10 + i * 6) + 'px) scale(1)', opacity: .95, offset: .08 },
         { transform: 'translate(' + (sx + dx * .4) + 'px,' + (y + wob) + 'px) scale(1)', opacity: .9, offset: .4 },
         { transform: 'translate(' + (sx + dx * .75) + 'px,' + (y - wob) + 'px) scale(.95)', opacity: .9, offset: .75 },
         { transform: 'translate(' + endX + 'px,' + y + 'px) scale(.95)', opacity: .9 }
