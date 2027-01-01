@@ -1,6 +1,6 @@
 # Pearl Werbach
 
-> I'm a Berkeley neuroscience student working on precision mental health. I coordinate and analyze an RCT of a cognitive remediation intervention for emotion dysregulation, and run fMRI scans as a certified MRI operator for a study of circadian disruption in bipolar disorder. My goal is to build mechanistically informed treatments for mood disorders.
+> I'm a Berkeley neuroscience student working toward precision mental health. I coordinate and analyze an RCT of a cognitive remediation intervention for emotion dysregulation, and run fMRI scans as a certified operator for a study of circadian disruption in bipolar disorder. My goal is to build mechanistically informed treatments for mood disorders.
 
 ## Education
 - UC Berkeley, B.A. Neuroscience, minor in Data Science (2024 – 2028)
